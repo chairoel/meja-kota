@@ -55,4 +55,4 @@ Tes, response, data source, dan layar.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. Model, protocol repository, dan empat use case ada di Core/Domain. Target aplikasi build. Folder itu tidak mengimpor SwiftUI, Alamofire, Realm, atau response.

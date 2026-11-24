@@ -45,7 +45,7 @@ Selesai bila proyek tetap terbuka di iPhone 16 dan ketiga package selesai di-res
 
 ## Fase 4 — Domain
 
-Status: belum.
+Status: selesai. Model, protocol repository, dan empat use case ada. Target aplikasi build, dan Domain tidak mengimpor SwiftUI, Alamofire, atau Realm.
 
 Tujuan: model, protocol repository, dan empat use case ada di Domain.
 
