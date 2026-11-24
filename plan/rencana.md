@@ -37,7 +37,7 @@ Selesai bila lima berkas PNG ada dan isinya mengikuti [keputusan.md](keputusan.m
 
 ## Fase 3 — Package, folder, dan composition root
 
-Status: belum.
+Status: selesai. Alamofire 5.12.2, RealmSwift 20.0.6, dan Swinject 2.10.0 ter-resolve. Aplikasi hello tetap terbuka di iPhone 16.
 
 Tujuan: Alamofire, Realm, dan Swinject terpasang. Folder layer ada. SwiftLint terpasang sebagai Run Script. Aplikasi masih hello.
 

@@ -71,4 +71,4 @@ Model berisi data, tes, jaringan, dan layar daftar.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. Alamofire 5.12.2, RealmSwift 20.0.6 (bergantung pada realm-core 20.1.5), dan Swinject 2.10.0 ter-resolve di target aplikasi. Run Script SwiftLint ada sebelum compile sources. User Script Sandboxing dimatikan supaya SwiftLint bisa membaca sumber. Aplikasi hello terbuka di iPhone 16, iOS 18.3.1.

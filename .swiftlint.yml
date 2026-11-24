@@ -1,0 +1,7 @@
+included:
+  - MejaKota
+  - MejaKotaTests
+
+analyzer_rules:
+  - unused_import
+  - unused_declaration
