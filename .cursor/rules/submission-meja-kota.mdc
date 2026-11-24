@@ -1,0 +1,20 @@
+---
+description: Dicoding submission rules for the Meja Kota app. Apply whenever changing features, data, or the archive that will be submitted.
+alwaysApply: true
+---
+
+# Meja Kota submission
+
+The study folder is `plan/`. Read `plan/README.md` before changing the app. Follow `keputusan.md`, `kriteria.md`, and `rencana.md` there. Complete one phase, then stop and explain the change.
+
+- Theme: a restaurant catalog named Meja Kota. Data comes from `https://restaurant-api.dicoding.dev`.
+- Screens: a home list, a detail screen opened with a restaurant id, a favorite list, and an about screen.
+- The list is driven by data. Each row shows a name, an image, a city, and a rating.
+- Detail is built with SwiftUI and adds description, address, categories, foods, drinks, and reviews.
+- About shows Chairul Amri and the confirmed `profilePhoto`. Do not invent a face.
+- The lo-fi in `Wireframe/` is drawn before the feature screens. Do not replace it with a screenshot of the finished app or a storyboard.
+- Show a loading state while data is loading. On failure, show an Indonesian message and a way to retry.
+- iOS deployment target 18.0, iPhone 16 simulator, bundle id `com.chairulamri.MejaKota`, display name Meja Kota.
+- The submitted zip contains the Xcode project, tests, SwiftLint config, and the wireframe, archived once. Do not include `plan/` or `.cursor/`.
+
+Change decisions in `plan/` only when the user asks.

@@ -1,0 +1,44 @@
+---
+description: Meja Kota folder structure when adding Swift files, assets, or wireframes.
+alwaysApply: true
+---
+
+# Project structure
+
+The workspace root is the Xcode project root. App source lives only in `MejaKota/`, beside `MejaKota.xcodeproj`. That folder is synchronized into the app target. `plan/` and `.cursor/` stay out of the app target.
+
+```text
+MejaKota/
+  App/MejaKotaApp.swift
+  App/ContentView.swift
+  Core/DI/AppContainer.swift
+  Core/Domain/Model/Restaurant.swift
+  Core/Domain/Model/RestaurantDetail.swift
+  Core/Domain/Repository/RestaurantRepositoryProtocol.swift
+  Core/Domain/UseCase/HomeInteractor.swift
+  Core/Domain/UseCase/SearchInteractor.swift
+  Core/Domain/UseCase/DetailInteractor.swift
+  Core/Domain/UseCase/FavoriteInteractor.swift
+  Core/Data/Remote/RemoteDataSource.swift
+  Core/Data/Remote/Response/RestaurantResponse.swift
+  Core/Data/Remote/Response/RestaurantDetailResponse.swift
+  Core/Data/Locale/LocaleDataSource.swift
+  Core/Data/Locale/Entity/FavoriteRestaurantObject.swift
+  Core/Data/Repository/RestaurantRepository.swift
+  Core/Utils/Mapper/RestaurantMapper.swift
+  Module/Home/Presenter/HomePresenter.swift
+  Module/Home/View/HomeView.swift
+  Module/Home/View/RestaurantRow.swift
+  Module/Detail/Presenter/DetailPresenter.swift
+  Module/Detail/View/DetailView.swift
+  Module/Favorite/Presenter/FavoritePresenter.swift
+  Module/Favorite/View/FavoriteView.swift
+  Module/About/View/AboutView.swift
+  Assets.xcassets/
+```
+
+- One primary type per file. The file name matches the type name.
+- `MejaKotaApp` is the only `@main` type.
+- Files appear in the phase that creates them. Do not add a later phase's screen early.
+- Wireframes live in `Wireframe/`, beside `MejaKota.xcodeproj`.
+- Tests live in `MejaKotaTests/`, beside `MejaKota.xcodeproj`.
