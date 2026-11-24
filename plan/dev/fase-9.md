@@ -61,4 +61,4 @@ Tab favorit dan tombol hati.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. FavoriteLocaleTests menambah Melting Pot dan Kafe Kita, membaca urutan terbaru di atas, lalu menghapus Melting Pot tanpa membuat baris kedua untuk id yang sama. Tes domain tetap lulus. Simulator iPhone 16 tetap menampilkan daftar dari GET /list.

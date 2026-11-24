@@ -85,7 +85,7 @@ Selesai bila restoran dari daftar bisa dibuka dan field tambahan terbaca.
 
 ## Fase 9 — Database favorit
 
-Status: belum.
+Status: selesai. Tes in-memory membuktikan tambah, baca, dan hapus favorit. Halaman utama tetap menampilkan daftar API, dan tes domain tetap lulus.
 
 Tujuan: Realm menambah, membaca, dan menghapus favorit lewat `LocaleDataSource` dan publisher. Belum ada tombol di layar.
 

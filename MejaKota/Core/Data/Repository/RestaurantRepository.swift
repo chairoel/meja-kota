@@ -1,22 +1,13 @@
 import Combine
 import Foundation
 
-enum RestaurantRepositoryError: LocalizedError {
-    case favoriteUnavailable
-
-    var errorDescription: String? {
-        switch self {
-        case .favoriteUnavailable:
-            "Favorit belum tersedia."
-        }
-    }
-}
-
 final class RestaurantRepository: RestaurantRepositoryProtocol {
     private let remoteDataSource: RemoteDataSource
+    private let localeDataSource: LocaleDataSource
 
-    init(remoteDataSource: RemoteDataSource) {
+    init(remoteDataSource: RemoteDataSource, localeDataSource: LocaleDataSource) {
         self.remoteDataSource = remoteDataSource
+        self.localeDataSource = localeDataSource
     }
 
     func getRestaurants() -> AnyPublisher<[Restaurant], Error> {
@@ -38,23 +29,44 @@ final class RestaurantRepository: RestaurantRepositoryProtocol {
     }
 
     func getFavorites() -> AnyPublisher<[Restaurant], Error> {
-        unavailableFavorite()
+        localeDataSource.getFavorites()
+            .map { records in
+                records.map(Self.restaurant(from:))
+            }
+            .eraseToAnyPublisher()
     }
 
     func isFavorite(id: String) -> AnyPublisher<Bool, Error> {
-        unavailableFavorite()
+        localeDataSource.isFavorite(id: id)
     }
 
     func addFavorite(_ restaurant: Restaurant) -> AnyPublisher<Void, Error> {
-        unavailableFavorite()
+        localeDataSource.addFavorite(record(from: restaurant))
     }
 
     func removeFavorite(id: String) -> AnyPublisher<Void, Error> {
-        unavailableFavorite()
+        localeDataSource.removeFavorite(id: id)
     }
 
-    private func unavailableFavorite<Output>() -> AnyPublisher<Output, Error> {
-        Fail(error: RestaurantRepositoryError.favoriteUnavailable)
-            .eraseToAnyPublisher()
+    private func record(from restaurant: Restaurant) -> FavoriteRestaurantRecord {
+        FavoriteRestaurantRecord(
+            id: restaurant.id,
+            name: restaurant.name,
+            city: restaurant.city ?? "",
+            rating: restaurant.rating,
+            imageURL: restaurant.imageURL?.absoluteString ?? "",
+            addedAt: Date()
+        )
+    }
+
+    private static func restaurant(from record: FavoriteRestaurantRecord) -> Restaurant {
+        let city = record.city.trimmingCharacters(in: .whitespacesAndNewlines)
+        return Restaurant(
+            id: record.id,
+            name: record.name,
+            city: city.isEmpty ? nil : city,
+            rating: record.rating,
+            imageURL: URL(string: record.imageURL)
+        )
     }
 }

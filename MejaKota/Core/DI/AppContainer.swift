@@ -1,3 +1,4 @@
+import RealmSwift
 import Swinject
 
 final class AppContainer {
@@ -10,9 +11,23 @@ final class AppContainer {
             RemoteDataSource()
         }
 
+        container.register(Realm.Configuration.self) { _ in
+            Realm.Configuration(
+                schemaVersion: 1,
+                objectTypes: [FavoriteRestaurantObject.self]
+            )
+        }
+
+        container.register(LocaleDataSource.self) { resolver in
+            LocaleDataSource(
+                configuration: required(resolver, Realm.Configuration.self)
+            )
+        }
+
         container.register(RestaurantRepositoryProtocol.self) { resolver in
             RestaurantRepository(
-                remoteDataSource: required(resolver, RemoteDataSource.self)
+                remoteDataSource: required(resolver, RemoteDataSource.self),
+                localeDataSource: required(resolver, LocaleDataSource.self)
             )
         }
 
