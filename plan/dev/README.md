@@ -1,0 +1,61 @@
+# Rencana pengembangan per fase
+
+Langkah kerja untuk mengerjakan [rencana.md](../rencana.md). Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat lulus tetap di [kriteria.md](../kriteria.md). Kontrak data ada di [api-restaurant.md](../api-restaurant.md).
+
+Satu berkas, satu fase. Kerjakan berkas yang paling awal yang belum selesai, lalu berhenti.
+
+| Fase | Berkas | Hasil yang terlihat |
+|---|---|---|
+| 1 | [fase-1.md](fase-1.md) | Aplikasi hello terbuka di iPhone 16 |
+| 2 | [fase-2.md](fase-2.md) | Lo-fi beranda, detail, favorit, dan about |
+| 3 | [fase-3.md](fase-3.md) | Package terpasang, aplikasi masih hello |
+| 4 | [fase-4.md](fase-4.md) | Model domain dan use case |
+| 5 | [fase-5.md](fase-5.md) | Tes use case lulus |
+| 6 | [fase-6.md](fase-6.md) | Nama restoran dari API |
+| 7 | [fase-7.md](fase-7.md) | Daftar gambar, nama, kota, dan peringkat |
+| 8 | [fase-8.md](fase-8.md) | Detail satu restoran dari id |
+| 9 | [fase-9.md](fase-9.md) | Favorit tersimpan di Realm |
+| 10 | [fase-10.md](fase-10.md) | Tiga tab dan keadaan favorit kosong |
+| 11 | [fase-11.md](fase-11.md) | Tombol hati menambah dan menghapus |
+| 12 | [fase-12.md](fase-12.md) | About dengan nama dan foto asli |
+| 13 | [fase-13.md](fase-13.md) | Pencarian di Beranda |
+| 14 | [fase-14.md](fase-14.md) | Layar rapi di potret |
+| 15 | [fase-15.md](fase-15.md) | Arsip bila diminta |
+
+## Sebelum mulai satu fase
+
+1. Baca berkas fase itu sampai selesai.
+2. Baca ulang [api-restaurant.md](../api-restaurant.md) bila fase itu menyentuh data.
+3. Baca ulang [keputusan.md](../keputusan.md) bila fase itu menyentuh injection atau layer.
+4. Jalankan di simulator iPhone 16 bila fase itu mengubah tampilan. Lihat [lingkungan.md](../lingkungan.md).
+
+## Setelah satu fase
+
+Centang fase di [rencana.md](../rencana.md) hanya setelah syarat "selesai bila" pada berkas fase itu terpenuhi. Tulis statusnya menjadi "selesai" plus satu kalimat bukti di berkas fase dan di tabel bawah. Jelaskan ke pengguna, dalam bahasa Indonesia:
+
+- fase yang selesai
+- berkas yang berubah
+- cara mencoba di simulator
+- butir kriteria yang baru terpenuhi
+
+Fase berikutnya tidak dikerjakan pada giliran yang sama.
+
+## Status pengerjaan
+
+| Fase | Status |
+|---|---|
+| 1 | Belum. |
+| 2 | Belum. |
+| 3 | Belum. |
+| 4 | Belum. |
+| 5 | Belum. |
+| 6 | Belum. |
+| 7 | Belum. |
+| 8 | Belum. |
+| 9 | Belum. |
+| 10 | Belum. |
+| 11 | Belum. |
+| 12 | Belum. |
+| 13 | Belum. |
+| 14 | Belum. |
+| 15 | Belum. |
