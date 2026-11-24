@@ -60,4 +60,4 @@ Package, domain, dan seluruh layar fitur.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. Lima PNG di `Wireframe/` bisa dibuka dan mengikuti keputusan: Beranda memuat kolom cari, baris, dan tab; detail, favorit, favorit kosong, serta about ikut. Layar SwiftUI masih hello.

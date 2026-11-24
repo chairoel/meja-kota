@@ -24,7 +24,7 @@ Selesai bila aplikasi terbuka dan menampilkan teks hello tanpa crash.
 
 ## Fase 2 — Wireframe
 
-Status: belum.
+Status: selesai. Lima PNG lo-fi ada di `Wireframe/` sebelum layar fitur ditulis.
 
 Tujuan: lo-fi ada sebelum kode tampilan ditulis.
 

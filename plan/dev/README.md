@@ -45,7 +45,7 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | Fase | Status |
 |---|---|
 | 1 | Selesai. Aplikasi hello terbuka di iPhone 16. |
-| 2 | Belum. |
+| 2 | Selesai. Lima PNG lo-fi ada di Wireframe/. |
 | 3 | Belum. |
 | 4 | Belum. |
 | 5 | Belum. |
