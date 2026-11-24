@@ -53,7 +53,7 @@ Selesai bila target aplikasi tetap build dan Domain tidak mengimpor SwiftUI, Ala
 
 ## Fase 5 — Tes domain
 
-Status: belum.
+Status: selesai. Enam tes use case lulus dengan repository palsu, tanpa jaringan.
 
 Tujuan: XCTest pada use case memakai repository palsu.
 

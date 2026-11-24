@@ -45,4 +45,4 @@ Response API, Alamofire, dan layar daftar.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. Enam tes use case lulus di iPhone 16, iOS 18.3.1. Tes memakai repository palsu dan tidak membuka jaringan.

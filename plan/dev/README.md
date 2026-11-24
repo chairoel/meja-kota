@@ -48,7 +48,7 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | 2 | Selesai. Lima PNG lo-fi ada di Wireframe/. |
 | 3 | Selesai. Package ter-resolve dan aplikasi hello tetap terbuka di iPhone 16. |
 | 4 | Selesai. Model domain dan use case ada, target aplikasi tetap build. |
-| 5 | Belum. |
+| 5 | Selesai. Enam tes use case lulus dengan repository palsu. |
 | 6 | Belum. |
 | 7 | Belum. |
 | 8 | Belum. |
