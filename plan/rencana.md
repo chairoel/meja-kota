@@ -69,7 +69,7 @@ Selesai bila simulator menampilkan nama restoran dari `GET /list`. URL yang gaga
 
 ## Fase 7 — Halaman utama
 
-Status: belum.
+Status: selesai. Simulator iPhone 16 menampilkan baris dari GET /list dengan gambar, nama, kota, dan peringkat. Keadaan memuat dan gagal juga terlihat.
 
 Tujuan: memenuhi syarat list.
 

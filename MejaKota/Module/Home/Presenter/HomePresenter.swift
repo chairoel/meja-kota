@@ -2,8 +2,7 @@ import Combine
 import Foundation
 
 final class HomePresenter: ObservableObject {
-    @Published private(set) var names: [String] = []
-    @Published private(set) var failureMessage: String?
+    @Published private(set) var state: ViewState<[Restaurant]> = .loading
 
     private let homeUseCase: HomeUseCase
     private var cancellables = Set<AnyCancellable>()
@@ -15,17 +14,19 @@ final class HomePresenter: ObservableObject {
 
     func load() {
         cancellables.removeAll()
-        failureMessage = nil
+        state = .loading
         homeUseCase.getRestaurants()
             .receive(on: DispatchQueue.main)
             .sink { [weak self] completion in
+                guard let self else {
+                    return
+                }
                 guard case .failure = completion else {
                     return
                 }
-                self?.names = []
-                self?.failureMessage = self?.loadFailureMessage
+                self.state = .failed(self.loadFailureMessage)
             } receiveValue: { [weak self] restaurants in
-                self?.names = restaurants.map(\.name)
+                self?.state = .loaded(restaurants)
             }
             .store(in: &cancellables)
     }

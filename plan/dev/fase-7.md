@@ -64,4 +64,4 @@ Halaman detail, favorit, about, dan pencarian.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. Simulator iPhone 16 menampilkan baris dari GET /list, termasuk Melting Pot di Medan dengan gambar dan peringkat 4,2. Saat permintaan berjalan terlihat indikator dan "Memuat restoran...". Saat permintaan gagal terlihat alasan dan tombol "Coba Lagi".

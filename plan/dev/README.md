@@ -50,7 +50,7 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | 4 | Selesai. Model domain dan use case ada, target aplikasi tetap build. |
 | 5 | Selesai. Enam tes use case lulus dengan repository palsu. |
 | 6 | Selesai. Nama restoran dari API tampil, kegagalan menampilkan kalimat Indonesia. |
-| 7 | Belum. |
+| 7 | Selesai. Daftar gambar, nama, kota, dan peringkat tampil di iPhone 16, termasuk keadaan memuat dan gagal. |
 | 8 | Belum. |
 | 9 | Belum. |
 | 10 | Belum. |
