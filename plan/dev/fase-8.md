@@ -68,4 +68,4 @@ Tombol hati, tab favorit, about, dan pencarian.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. Di simulator, baris Melting Pot membuka detail. Alamatnya Jln. Pandeglang no 19, kategori Italia dan Modern, makanan termasuk Paket rosemary, minuman termasuk Es krim, dan ulasan Ahmad tanggal 13 November 2019. Tes domain tetap lulus.

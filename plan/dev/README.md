@@ -51,7 +51,7 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | 5 | Selesai. Enam tes use case lulus dengan repository palsu. |
 | 6 | Selesai. Nama restoran dari API tampil, kegagalan menampilkan kalimat Indonesia. |
 | 7 | Selesai. Daftar gambar, nama, kota, dan peringkat tampil di iPhone 16, termasuk keadaan memuat dan gagal. |
-| 8 | Belum. |
+| 8 | Selesai. Baris Melting Pot membuka detail dari id, dengan deskripsi, alamat, kategori, menu, dan ulasan. |
 | 9 | Belum. |
 | 10 | Belum. |
 | 11 | Belum. |

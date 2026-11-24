@@ -77,7 +77,7 @@ Selesai bila simulator menampilkan baris dengan gambar, nama, kota, dan peringka
 
 ## Fase 8 — Halaman detail
 
-Status: belum.
+Status: selesai. Dari daftar, baris Melting Pot membuka detail dengan deskripsi, alamat, kategori, makanan, minuman, dan ulasan. Tes domain tetap lulus.
 
 Tujuan: menekan satu baris membuka detail yang lebih lengkap, hanya dengan `id`.
 

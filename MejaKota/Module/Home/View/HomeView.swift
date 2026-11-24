@@ -2,15 +2,23 @@ import SwiftUI
 
 struct HomeView: View {
     @ObservedObject private var presenter: HomePresenter
+    private let makeDetailPresenter: (String) -> DetailPresenter
 
-    init(presenter: HomePresenter) {
+    init(
+        presenter: HomePresenter,
+        makeDetailPresenter: @escaping (String) -> DetailPresenter
+    ) {
         self.presenter = presenter
+        self.makeDetailPresenter = makeDetailPresenter
     }
 
     var body: some View {
         NavigationStack {
             content
                 .navigationTitle("Meja Kota")
+                .navigationDestination(for: String.self) { id in
+                    DetailView(presenter: makeDetailPresenter(id))
+                }
         }
         .task {
             presenter.load()
@@ -44,8 +52,10 @@ struct HomeView: View {
                 }
             } else {
                 List(restaurants) { restaurant in
-                    RestaurantRow(restaurant: restaurant)
-                        .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
+                    NavigationLink(value: restaurant.id) {
+                        RestaurantRow(restaurant: restaurant)
+                    }
+                    .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
                 }
             }
         }

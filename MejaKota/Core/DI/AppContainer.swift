@@ -27,6 +27,19 @@ final class AppContainer {
                 homeUseCase: required(resolver, HomeUseCase.self)
             )
         }
+
+        container.register(DetailUseCase.self) { resolver in
+            DetailInteractor(
+                repository: required(resolver, RestaurantRepositoryProtocol.self)
+            )
+        }
+
+        container.register(DetailPresenter.self) { (resolver, restaurantID: String) in
+            DetailPresenter(
+                restaurantID: restaurantID,
+                detailUseCase: required(resolver, DetailUseCase.self)
+            )
+        }
     }
 
     func makeHomePresenter() -> HomePresenter {
