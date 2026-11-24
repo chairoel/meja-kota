@@ -8,7 +8,7 @@ Rancangan lo-fi dibuat pada fase 2, sebelum halaman aplikasi ditulis. Kelas ini 
 
 ## Fase 1 — Proyek bisa dijalankan
 
-Status: belum.
+Status: selesai. Aplikasi terbuka di simulator iPhone 16 dan menampilkan "Hello, world!" tanpa crash.
 
 Tujuan: proyek Xcode baru terbuka di simulator yang sudah terpasang.
 

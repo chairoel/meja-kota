@@ -50,4 +50,4 @@ Wireframe, package, domain, data, daftar, detail, favorit, about, dan pencarian.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. Aplikasi terbuka di simulator iPhone 16 dan menampilkan "Hello, world!" tanpa crash. Deployment target proyek serta target aplikasi adalah 18.0. Bundle identifier adalah `com.chairulamri.MejaKota`. Display Name adalah Meja Kota.
