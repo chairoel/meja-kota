@@ -60,7 +60,7 @@
 				000000000000000000000010 /* MejaKota */,
 			);
 			name = MejaKota;
-			productName = MyApp;
+			productName = MejaKota;
 			productReference = 000000000000000000000120 /* MejaKota.app */;
 			productType = "com.apple.product-type.application";
 		};
