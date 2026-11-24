@@ -1,10 +1,45 @@
 import Swinject
 
-// Registrations are filled in phase 6.
 final class AppContainer {
     static let shared = AppContainer()
 
     let container = Container()
 
-    private init() {}
+    private init() {
+        container.register(RemoteDataSource.self) { _ in
+            RemoteDataSource()
+        }
+
+        container.register(RestaurantRepositoryProtocol.self) { resolver in
+            RestaurantRepository(
+                remoteDataSource: required(resolver, RemoteDataSource.self)
+            )
+        }
+
+        container.register(HomeUseCase.self) { resolver in
+            HomeInteractor(
+                repository: required(resolver, RestaurantRepositoryProtocol.self)
+            )
+        }
+
+        container.register(HomePresenter.self) { resolver in
+            HomePresenter(
+                homeUseCase: required(resolver, HomeUseCase.self)
+            )
+        }
+    }
+
+    func makeHomePresenter() -> HomePresenter {
+        guard let presenter = container.resolve(HomePresenter.self) else {
+            fatalError("HomePresenter is not registered.")
+        }
+        return presenter
+    }
+}
+
+private func required<Service>(_ resolver: Resolver, _ serviceType: Service.Type) -> Service {
+    guard let service = resolver.resolve(serviceType) else {
+        fatalError("Missing registration for \(serviceType).")
+    }
+    return service
 }

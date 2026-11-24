@@ -67,4 +67,4 @@ Gambar, kota, peringkat, detail, Realm, about, dan pencarian.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. Simulator iPhone 16 menampilkan nama dari GET /list, termasuk Melting Pot. URL yang gagal menampilkan "Restoran gagal dimuat. Periksa koneksi, lalu coba lagi." dan aplikasi tetap terbuka. Tes fase 5 masih lulus.

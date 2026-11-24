@@ -49,7 +49,7 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | 3 | Selesai. Package ter-resolve dan aplikasi hello tetap terbuka di iPhone 16. |
 | 4 | Selesai. Model domain dan use case ada, target aplikasi tetap build. |
 | 5 | Selesai. Enam tes use case lulus dengan repository palsu. |
-| 6 | Belum. |
+| 6 | Selesai. Nama restoran dari API tampil, kegagalan menampilkan kalimat Indonesia. |
 | 7 | Belum. |
 | 8 | Belum. |
 | 9 | Belum. |

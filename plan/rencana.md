@@ -61,7 +61,7 @@ Selesai bila tes daftar, gagal, detail, cari, dan favorit lulus.
 
 ## Fase 6 — Data remote
 
-Status: belum.
+Status: selesai. Nama restoran dari GET /list tampil di simulator. Kegagalan URL menampilkan kalimat Indonesia, dan tes fase 5 tetap lulus.
 
 Tujuan: daftar restoran dari API sampai ke presenter lewat response, mapper, remote data source, repository, dan use case.
 
