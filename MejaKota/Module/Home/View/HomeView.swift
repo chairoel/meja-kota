@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @ObservedObject private var presenter: HomePresenter
+    @State private var query = ""
     private let makeDetailPresenter: (String) -> DetailPresenter
 
     init(
@@ -16,6 +17,10 @@ struct HomeView: View {
         NavigationStack {
             content
                 .navigationTitle("Meja Kota")
+                .searchable(text: $query, prompt: "Cari restoran")
+                .onChange(of: query) { _, newValue in
+                    presenter.updateQuery(newValue)
+                }
                 .navigationDestination(for: String.self) { id in
                     DetailView(presenter: makeDetailPresenter(id))
                 }
@@ -48,7 +53,7 @@ struct HomeView: View {
         case .loaded(let restaurants):
             if restaurants.isEmpty {
                 statusContent {
-                    Text("Tidak ada restoran.")
+                    Text(emptyMessage)
                 }
             } else {
                 List(restaurants) { restaurant in
@@ -59,6 +64,12 @@ struct HomeView: View {
                 }
             }
         }
+    }
+
+    private var emptyMessage: String {
+        presenter.showsNoSearchMatch
+            ? "Tidak ada restoran untuk kata itu."
+            : "Tidak ada restoran."
     }
 
     private func statusContent<Content: View>(@ViewBuilder content: () -> Content) -> some View {

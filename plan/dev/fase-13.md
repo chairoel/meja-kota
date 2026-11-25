@@ -38,4 +38,4 @@ Poles warna dan arsip.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. Di iPhone 16 Pro, kata "kafe" mengganti daftar setelah jeda, kolom kosong mengembalikan daftar /list, dan "zzzzqqq" menampilkan "Tidak ada restoran untuk kata itu." Kolom yang sama sudah tampil di iPhone 16. SearchInteractorTests tetap lulus.

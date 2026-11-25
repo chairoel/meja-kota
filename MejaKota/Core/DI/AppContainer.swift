@@ -37,9 +37,16 @@ final class AppContainer {
             )
         }
 
+        container.register(SearchUseCase.self) { resolver in
+            SearchInteractor(
+                repository: required(resolver, RestaurantRepositoryProtocol.self)
+            )
+        }
+
         container.register(HomePresenter.self) { resolver in
             HomePresenter(
-                homeUseCase: required(resolver, HomeUseCase.self)
+                homeUseCase: required(resolver, HomeUseCase.self),
+                searchUseCase: required(resolver, SearchUseCase.self)
             )
         }
 

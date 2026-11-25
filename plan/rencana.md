@@ -117,7 +117,7 @@ Selesai bila tab Tentang menampilkan Chairul Amri dan foto asli.
 
 ## Fase 13 — Pencarian
 
-Status: belum.
+Status: selesai. Kata "kafe" menampilkan restoran yang cocok setelah jeda, kolom kosong mengembalikan daftar awal, dan kata yang tidak cocok menampilkan kalimat kosong.
 
 Tujuan: menemukan restoran dari Beranda dengan Combine.
 

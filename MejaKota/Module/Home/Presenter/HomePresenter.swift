@@ -3,31 +3,65 @@ import Foundation
 
 final class HomePresenter: ObservableObject {
     @Published private(set) var state: ViewState<[Restaurant]> = .loading
+    @Published private(set) var showsNoSearchMatch = false
 
     private let homeUseCase: HomeUseCase
-    private var cancellables = Set<AnyCancellable>()
+    private let searchUseCase: SearchUseCase
+    private let querySubject = PassthroughSubject<String, Never>()
+    private var queryCancellables = Set<AnyCancellable>()
+    private var requestCancellables = Set<AnyCancellable>()
+    private var latestQuery = ""
     private let loadFailureMessage = "Restoran gagal dimuat. Periksa koneksi, lalu coba lagi."
 
-    init(homeUseCase: HomeUseCase) {
+    init(homeUseCase: HomeUseCase, searchUseCase: SearchUseCase) {
         self.homeUseCase = homeUseCase
+        self.searchUseCase = searchUseCase
+        bindQuery()
     }
 
     func load() {
-        cancellables.removeAll()
+        fetch(query: latestQuery)
+    }
+
+    func updateQuery(_ query: String) {
+        querySubject.send(query)
+    }
+
+    private func bindQuery() {
+        querySubject
+            .debounce(for: .milliseconds(400), scheduler: DispatchQueue.main)
+            .removeDuplicates()
+            .sink { [weak self] query in
+                self?.fetch(query: query)
+            }
+            .store(in: &queryCancellables)
+    }
+
+    private func fetch(query: String) {
+        requestCancellables.removeAll()
+        latestQuery = query
         state = .loading
-        homeUseCase.getRestaurants()
+        restaurants(for: query)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] completion in
-                guard let self else {
-                    return
-                }
-                guard case .failure = completion else {
+                guard let self, case .failure = completion else {
                     return
                 }
                 self.state = .failed(self.loadFailureMessage)
             } receiveValue: { [weak self] restaurants in
-                self?.state = .loaded(restaurants)
+                guard let self else {
+                    return
+                }
+                self.showsNoSearchMatch = !query.isEmpty && restaurants.isEmpty
+                self.state = .loaded(restaurants)
             }
-            .store(in: &cancellables)
+            .store(in: &requestCancellables)
+    }
+
+    private func restaurants(for query: String) -> AnyPublisher<[Restaurant], Error> {
+        if query.isEmpty {
+            return homeUseCase.getRestaurants()
+        }
+        return searchUseCase.search(query: query)
     }
 }
