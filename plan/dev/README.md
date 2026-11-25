@@ -53,7 +53,7 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | 7 | Selesai. Daftar gambar, nama, kota, dan peringkat tampil di iPhone 16, termasuk keadaan memuat dan gagal. |
 | 8 | Selesai. Baris Melting Pot membuka detail dari id, dengan deskripsi, alamat, kategori, menu, dan ulasan. |
 | 9 | Selesai. Favorit bisa ditambah, dibaca, dan dihapus lewat Realm. Layar utama tetap daftar API. |
-| 10 | Belum. |
+| 10 | Selesai. iPhone 16 menampilkan tiga tab. Tab Favorit kosong menampilkan "Belum ada restoran favorit." Beranda dan detail tetap berjalan. |
 | 11 | Belum. |
 | 12 | Belum. |
 | 13 | Belum. |

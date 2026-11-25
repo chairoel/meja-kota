@@ -43,6 +43,8 @@ final class AppContainer {
             )
         }
 
+        registerFavorites()
+
         container.register(DetailUseCase.self) { resolver in
             DetailInteractor(
                 repository: required(resolver, RestaurantRepositoryProtocol.self)
@@ -57,9 +59,30 @@ final class AppContainer {
         }
     }
 
+    private func registerFavorites() {
+        container.register(FavoriteUseCase.self) { resolver in
+            FavoriteInteractor(
+                repository: required(resolver, RestaurantRepositoryProtocol.self)
+            )
+        }
+
+        container.register(FavoritePresenter.self) { resolver in
+            FavoritePresenter(
+                favoriteUseCase: required(resolver, FavoriteUseCase.self)
+            )
+        }
+    }
+
     func makeHomePresenter() -> HomePresenter {
         guard let presenter = container.resolve(HomePresenter.self) else {
             fatalError("HomePresenter is not registered.")
+        }
+        return presenter
+    }
+
+    func makeFavoritePresenter() -> FavoritePresenter {
+        guard let presenter = container.resolve(FavoritePresenter.self) else {
+            fatalError("FavoritePresenter is not registered.")
         }
         return presenter
     }

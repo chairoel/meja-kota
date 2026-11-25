@@ -49,4 +49,4 @@ Tombol hati, about yang sesungguhnya, dan pencarian.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. iPhone 16 menampilkan tab Beranda, Favorit, dan Tentang. Tab Favorit menampilkan judul Favorit dan kalimat "Belum ada restoran favorit." Beranda tetap daftar dari GET /list, dan detail Melting Pot tetap terbuka dari baris.

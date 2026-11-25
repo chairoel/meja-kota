@@ -93,7 +93,7 @@ Selesai bila tes atau panggilan repository membuktikan simpan, baca, dan hapus t
 
 ## Fase 10 — Tab dan daftar favorit
 
-Status: belum.
+Status: selesai. iPhone 16 menampilkan tiga tab. Tab Favorit menampilkan "Belum ada restoran favorit." Beranda tetap daftar API, dan detail tetap terbuka dari id.
 
 Tujuan: tiga tab, dan tab Favorit menampilkan list atau keadaan kosong.
 
