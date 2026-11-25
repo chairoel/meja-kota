@@ -33,21 +33,10 @@ struct ContentView: View {
                 Label("Favorit", systemImage: "heart")
             }
 
-            AboutPlaceholder()
+            AboutView()
                 .tabItem {
                     Label("Tentang", systemImage: "person")
                 }
-        }
-    }
-}
-
-private struct AboutPlaceholder: View {
-    var body: some View {
-        NavigationStack {
-            Text("Tentang")
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .padding(16)
-                .navigationTitle("Tentang")
         }
     }
 }

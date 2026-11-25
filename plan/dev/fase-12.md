@@ -39,4 +39,4 @@ Pencarian dan poles.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. Tab Tentang menampilkan judul Tentang, nama Chairul Amri, dan foto yang disalin dari asset profilePhoto Rak Gim.

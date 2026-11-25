@@ -109,7 +109,7 @@ Selesai bila menekan hati menyimpan baris, menekan lagi menghapus, dan menekan b
 
 ## Fase 12 — Halaman about
 
-Status: belum.
+Status: selesai. Tab Tentang menampilkan Chairul Amri dan foto dari asset profilePhoto.
 
 Tujuan: memenuhi syarat biodata.
 

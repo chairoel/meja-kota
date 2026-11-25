@@ -55,7 +55,7 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | 9 | Selesai. Favorit bisa ditambah, dibaca, dan dihapus lewat Realm. Layar utama tetap daftar API. |
 | 10 | Selesai. iPhone 16 menampilkan tiga tab. Tab Favorit kosong menampilkan "Belum ada restoran favorit." Beranda dan detail tetap berjalan. |
 | 11 | Selesai. Hati pada Melting Pot menambah baris di tab Favorit, menekan lagi menghapusnya, dan baris favorit membuka detail. |
-| 12 | Belum. |
+| 12 | Selesai. Tab Tentang menampilkan Chairul Amri dan foto dari asset profilePhoto. |
 | 13 | Belum. |
 | 14 | Belum. |
 | 15 | Belum. |
