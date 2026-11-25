@@ -13,9 +13,25 @@ struct DetailView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbarBackground(Color(.systemBackground), for: .navigationBar)
+            .toolbar {
+                if case .loaded = presenter.state {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        favoriteButton
+                    }
+                }
+            }
             .task {
                 presenter.load()
             }
+    }
+
+    private var favoriteButton: some View {
+        Button {
+            presenter.toggleFavorite()
+        } label: {
+            Image(systemName: presenter.isFavorite ? "heart.fill" : "heart")
+        }
+        .accessibilityLabel(presenter.isFavorite ? "Hapus dari favorit" : "Tambah ke favorit")
     }
 
     @ViewBuilder

@@ -54,7 +54,8 @@ final class AppContainer {
         container.register(DetailPresenter.self) { (resolver, restaurantID: String) in
             DetailPresenter(
                 restaurantID: restaurantID,
-                detailUseCase: required(resolver, DetailUseCase.self)
+                detailUseCase: required(resolver, DetailUseCase.self),
+                favoriteUseCase: required(resolver, FavoriteUseCase.self)
             )
         }
     }

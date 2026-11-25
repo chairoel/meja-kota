@@ -7,6 +7,7 @@ final class FavoritePresenter: ObservableObject {
     private let favoriteUseCase: FavoriteUseCase
     private var cancellables = Set<AnyCancellable>()
     private let loadFailureMessage = "Favorit gagal dimuat. Coba lagi."
+    private let removeFailureMessage = "Favorit gagal dihapus. Coba lagi."
 
     init(favoriteUseCase: FavoriteUseCase) {
         self.favoriteUseCase = favoriteUseCase
@@ -27,6 +28,23 @@ final class FavoritePresenter: ObservableObject {
                 self.state = .failed(self.loadFailureMessage)
             } receiveValue: { [weak self] restaurants in
                 self?.state = .loaded(restaurants)
+            }
+            .store(in: &cancellables)
+    }
+
+    func remove(id: String) {
+        favoriteUseCase.removeFavorite(id: id)
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] completion in
+                guard let self, case .failure = completion else {
+                    return
+                }
+                self.state = .failed(self.removeFailureMessage)
+            } receiveValue: { [weak self] _ in
+                guard let self, case .loaded(let restaurants) = self.state else {
+                    return
+                }
+                self.state = .loaded(restaurants.filter { $0.id != id })
             }
             .store(in: &cancellables)
     }

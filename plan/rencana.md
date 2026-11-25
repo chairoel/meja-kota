@@ -101,7 +101,7 @@ Selesai bila tab Favorit menampilkan "Belum ada restoran favorit." dan strukturn
 
 ## Fase 11 — Tombol hati
 
-Status: belum.
+Status: selesai. Hati pada Melting Pot menambah baris di tab Favorit, menekan lagi menghapusnya, dan baris favorit membuka detail yang sama.
 
 Tujuan: detail menambah dan menghapus favorit, dan tab Favorit mengikuti.
 

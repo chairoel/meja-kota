@@ -36,4 +36,4 @@ About dan pencarian.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. Hati kosong pada detail Melting Pot menyimpan baris itu ke tab Favorit, dengan gambar medium. Hati terisi menghapusnya, lalu daftar menampilkan "Belum ada restoran favorit." Menekan baris favorit membuka detail yang sama.

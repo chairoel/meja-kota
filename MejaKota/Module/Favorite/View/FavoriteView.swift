@@ -18,9 +18,12 @@ struct FavoriteView: View {
                 .navigationTitle("Favorit")
                 .navigationDestination(for: String.self) { id in
                     DetailView(presenter: makeDetailPresenter(id))
+                        .onDisappear {
+                            presenter.load()
+                        }
                 }
         }
-        .task {
+        .onAppear {
             presenter.load()
         }
     }
@@ -54,6 +57,11 @@ struct FavoriteView: View {
                 List(restaurants) { restaurant in
                     NavigationLink(value: restaurant.id) {
                         RestaurantRow(restaurant: restaurant)
+                    }
+                    .swipeActions(edge: .trailing) {
+                        Button("Hapus", role: .destructive) {
+                            presenter.remove(id: restaurant.id)
+                        }
                     }
                     .listRowInsets(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 16))
                 }
