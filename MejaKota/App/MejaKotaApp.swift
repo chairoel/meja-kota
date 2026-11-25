@@ -2,6 +2,10 @@ import Swinject
 import SwiftUI
 
 @main struct MejaKotaApp: App {
+    init() {
+        TabBarPushHiding.install()
+    }
+
     private let homePresenter = AppContainer.shared.makeHomePresenter()
     private let favoritePresenter = AppContainer.shared.makeFavoritePresenter()
     private let makeDetailPresenter: (String) -> DetailPresenter = { id in
