@@ -192,10 +192,9 @@
 			name = SwiftLint;
 			shellPath = /bin/sh;
 			shellScript = (
+				"export PATH=\"/opt/homebrew/bin:/usr/local/bin:$PATH\"",
 				"if which swiftlint >/dev/null; then",
 				"  swiftlint lint --quiet",
-				"else",
-				"  echo \"warning: SwiftLint tidak terpasang. Build tetap dilanjutkan.\"",
 				"fi",
 				"",
 			);

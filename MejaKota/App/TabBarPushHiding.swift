@@ -14,8 +14,14 @@ enum TabBarPushHiding {
 
     static func install() {
         guard pushImplementation == nil else { return }
-        pushImplementation = replace(pushSelector, with: #selector(UINavigationController.meja_pushViewController(_:animated:)))
-        popImplementation = replace(popSelector, with: #selector(UINavigationController.meja_popViewController(animated:)))
+        pushImplementation = replace(
+            pushSelector,
+            with: #selector(UINavigationController.meja_pushViewController(_:animated:))
+        )
+        popImplementation = replace(
+            popSelector,
+            with: #selector(UINavigationController.meja_popViewController(animated:))
+        )
     }
 
     fileprivate static func push(
