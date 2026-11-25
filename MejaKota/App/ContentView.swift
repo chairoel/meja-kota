@@ -38,5 +38,6 @@ struct ContentView: View {
                     Label("Tentang", systemImage: "person")
                 }
         }
+        .tint(Color("AccentColor"))
     }
 }

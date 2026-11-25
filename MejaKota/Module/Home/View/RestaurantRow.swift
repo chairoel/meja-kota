@@ -10,14 +10,17 @@ struct RestaurantRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             restaurantImage
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 12) {
                 Text(restaurant.name)
                     .font(.headline)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(cityText)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
                 ratingLabel
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .accessibilityElement(children: .combine)
     }
@@ -30,11 +33,18 @@ struct RestaurantRow: View {
                     .resizable()
                     .scaledToFill()
             default:
-                Color(.tertiarySystemFill)
+                ZStack {
+                    Color(.tertiarySystemFill)
+                    Image(systemName: "photo")
+                        .imageScale(.large)
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                }
             }
         }
         .frame(width: 96, height: 96)
         .clipShape(RoundedRectangle(cornerRadius: 8))
+        .fixedSize(horizontal: true, vertical: true)
     }
 
     private var cityText: String {

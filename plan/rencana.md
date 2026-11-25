@@ -125,7 +125,7 @@ Selesai bila kata cari menampilkan restoran yang sesuai, dan mengosongkan kata c
 
 ## Fase 14 — Poles tampilan
 
-Status: belum.
+Status: selesai. Tab dan navigasi memakai terracotta, jarak baris 12 pt, dan alur daftar, detail, favorit, cari, serta tentang tetap berjalan di iPhone 16.
 
 Tujuan: mendekati saran penilaian.
 

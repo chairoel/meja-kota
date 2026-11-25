@@ -30,6 +30,8 @@ struct DetailView: View {
             presenter.toggleFavorite()
         } label: {
             Image(systemName: presenter.isFavorite ? "heart.fill" : "heart")
+                .font(.body)
+                .imageScale(.large)
         }
         .accessibilityLabel(presenter.isFavorite ? "Hapus dari favorit" : "Tambah ke favorit")
     }
@@ -99,7 +101,13 @@ struct DetailView: View {
                     .resizable()
                     .scaledToFill()
             default:
-                Color(.tertiarySystemFill)
+                ZStack {
+                    Color(.tertiarySystemFill)
+                    Image(systemName: "photo")
+                        .imageScale(.large)
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                }
             }
         }
         .frame(maxWidth: .infinity)

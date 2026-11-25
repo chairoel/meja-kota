@@ -57,5 +57,5 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | 11 | Selesai. Hati pada Melting Pot menambah baris di tab Favorit, menekan lagi menghapusnya, dan baris favorit membuka detail. |
 | 12 | Selesai. Tab Tentang menampilkan Chairul Amri dan foto dari asset profilePhoto. |
 | 13 | Selesai. Kolom Cari restoran di Beranda mengganti daftar setelah jeda, kata kosong mengembalikan /list, dan kata yang tidak cocok menampilkan kalimat kosong. SearchInteractorTests tetap lulus. |
-| 14 | Belum. |
+| 14 | Selesai. Layar potret di iPhone 16 memakai aksen terracotta pada tab dan navigasi, gambar punya placeholder, dan alur daftar, detail, favorit, cari, serta tentang tetap berjalan. MejaKotaTests lulus. |
 | 15 | Belum. |

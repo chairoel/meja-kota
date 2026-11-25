@@ -32,4 +32,4 @@ Arsip zip.
 
 ## Status pengerjaan
 
-Belum.
+Selesai. Di iPhone 16, daftar, detail, hati, geser hapus, cari, dan Tentang berjalan. Tab, tombol navigasi, dan Cancel memakai terracotta. Teks judul tetap warna sistem. MejaKotaTests lulus.
