@@ -7,6 +7,7 @@ struct RestaurantDetail: Equatable, Identifiable {
     let address: String?
     let rating: Double?
     let imageURL: URL?
+    let listImageURL: URL?
     let description: String?
     let categories: [String]
     let foods: [String]

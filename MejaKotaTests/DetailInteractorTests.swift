@@ -14,6 +14,7 @@ final class DetailInteractorTests: XCTestCase {
                 address: "Jln. Pandeglang no 19",
                 rating: 4.2,
                 imageURL: nil,
+                listImageURL: nil,
                 description: "Lorem ipsum",
                 categories: ["Italia"],
                 foods: ["Paket rosemary"],

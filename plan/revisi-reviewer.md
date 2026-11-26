@@ -168,7 +168,7 @@ Saat hati ditekan, presenter menyalin `RestaurantDetail` menjadi `Restaurant` da
 
 ### Status
 
-Belum dikerjakan.
+Selesai. `RestaurantDetail.listImageURL` diisi mapper dari host medium. Presenter menyalin field itu saat menyimpan favorit. Layar detail tetap memakai `imageURL`.
 
 ## 5. DetailView memegang presenter-nya
 

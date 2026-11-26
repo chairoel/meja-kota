@@ -25,6 +25,7 @@ enum RestaurantMapper {
             address: response.address,
             rating: response.rating,
             imageURL: imageURL(pictureId: response.pictureId, host: largeImageHost),
+            listImageURL: imageURL(pictureId: response.pictureId, host: mediumImageHost),
             description: response.description,
             categories: names(in: response.categories),
             foods: names(in: response.menus?.foods),

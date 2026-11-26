@@ -88,18 +88,7 @@ final class DetailPresenter: ObservableObject {
             name: detail.name,
             city: detail.city,
             rating: detail.rating,
-            imageURL: mediumImageURL(from: detail.imageURL)
+            imageURL: detail.listImageURL
         )
-    }
-
-    private func mediumImageURL(from url: URL?) -> URL? {
-        guard let url else {
-            return nil
-        }
-        let medium = url.absoluteString.replacingOccurrences(
-            of: "/images/large/",
-            with: "/images/medium/"
-        )
-        return URL(string: medium)
     }
 }
