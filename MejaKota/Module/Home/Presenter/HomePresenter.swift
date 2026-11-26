@@ -23,6 +23,13 @@ final class HomePresenter: ObservableObject {
         fetch(query: latestQuery)
     }
 
+    func loadIfNeeded() {
+        guard case .loading = state else {
+            return
+        }
+        load()
+    }
+
     func updateQuery(_ query: String) {
         querySubject.send(query)
     }

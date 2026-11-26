@@ -26,7 +26,7 @@ struct HomeView: View {
                 }
         }
         .task {
-            presenter.load()
+            presenter.loadIfNeeded()
         }
     }
 
@@ -34,14 +34,14 @@ struct HomeView: View {
     private var content: some View {
         switch presenter.state {
         case .loading:
-            statusContent {
+            StatusContent {
                 VStack(spacing: 12) {
                     ProgressView()
                     Text("Memuat restoran...")
                 }
             }
         case .failed(let message):
-            statusContent {
+            StatusContent {
                 VStack(spacing: 12) {
                     Text(message)
                         .multilineTextAlignment(.center)
@@ -52,7 +52,7 @@ struct HomeView: View {
             }
         case .loaded(let restaurants):
             if restaurants.isEmpty {
-                statusContent {
+                StatusContent {
                     Text(emptyMessage)
                 }
             } else {
@@ -70,11 +70,5 @@ struct HomeView: View {
         presenter.showsNoSearchMatch
             ? "Tidak ada restoran untuk kata itu."
             : "Tidak ada restoran."
-    }
-
-    private func statusContent<Content: View>(@ViewBuilder content: () -> Content) -> some View {
-        content()
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .padding(16)
     }
 }

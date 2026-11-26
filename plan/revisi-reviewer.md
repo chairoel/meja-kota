@@ -247,7 +247,7 @@ struct StatusContent<Content: View>: View {
 
 ### Status
 
-Belum dikerjakan.
+Selesai. `HomePresenter.loadIfNeeded()` memuat hanya saat state masih `.loading`. `StatusContent` dipakai Beranda, Favorit, dan Detail.
 
 ## 7. Uji `isFavorite` di FavoriteInteractor
 

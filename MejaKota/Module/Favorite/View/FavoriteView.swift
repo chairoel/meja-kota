@@ -32,14 +32,14 @@ struct FavoriteView: View {
     private var content: some View {
         switch presenter.state {
         case .loading:
-            statusContent {
+            StatusContent {
                 VStack(spacing: 12) {
                     ProgressView()
                     Text("Memuat restoran...")
                 }
             }
         case .failed(let message):
-            statusContent {
+            StatusContent {
                 VStack(spacing: 12) {
                     Text(message)
                         .multilineTextAlignment(.center)
@@ -50,7 +50,7 @@ struct FavoriteView: View {
             }
         case .loaded(let restaurants):
             if restaurants.isEmpty {
-                statusContent {
+                StatusContent {
                     Text("Belum ada restoran favorit.")
                 }
             } else {
@@ -67,11 +67,5 @@ struct FavoriteView: View {
                 }
             }
         }
-    }
-
-    private func statusContent<Content: View>(@ViewBuilder content: () -> Content) -> some View {
-        content()
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .padding(16)
     }
 }
