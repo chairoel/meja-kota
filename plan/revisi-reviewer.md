@@ -205,7 +205,7 @@ init(presenter: DetailPresenter) {
 
 ### Status
 
-Belum dikerjakan.
+Selesai. `DetailView` memakai `@StateObject` dan menyimpan presenter pertama lewat initializer.
 
 ## 6. HomeView: muat seperlunya, dan satukan status kosong
 

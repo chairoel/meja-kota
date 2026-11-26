@@ -1,10 +1,10 @@
 import SwiftUI
 
 struct DetailView: View {
-    @ObservedObject private var presenter: DetailPresenter
+    @StateObject private var presenter: DetailPresenter
 
     init(presenter: DetailPresenter) {
-        self.presenter = presenter
+        _presenter = StateObject(wrappedValue: presenter)
     }
 
     var body: some View {
