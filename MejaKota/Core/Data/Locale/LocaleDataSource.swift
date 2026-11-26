@@ -3,7 +3,7 @@ import Foundation
 import Realm
 import RealmSwift
 
-nonisolated final class LocaleDataSource {
+nonisolated final class LocaleDataSource: LocaleDataSourceProtocol {
     private let configuration: Realm.Configuration
     private let realmQueue = DispatchQueue(label: "com.chairulamri.MejaKota.realm")
     private var realm: Realm?

@@ -7,7 +7,7 @@ final class AppContainer {
     let container = Container()
 
     private init() {
-        container.register(RemoteDataSource.self) { _ in
+        container.register(RemoteDataSourceProtocol.self) { _ in
             RemoteDataSource()
         }
 
@@ -18,7 +18,7 @@ final class AppContainer {
             )
         }
 
-        container.register(LocaleDataSource.self) { resolver in
+        container.register(LocaleDataSourceProtocol.self) { resolver in
             LocaleDataSource(
                 configuration: required(resolver, Realm.Configuration.self)
             )
@@ -26,8 +26,8 @@ final class AppContainer {
 
         container.register(RestaurantRepositoryProtocol.self) { resolver in
             RestaurantRepository(
-                remoteDataSource: required(resolver, RemoteDataSource.self),
-                localeDataSource: required(resolver, LocaleDataSource.self)
+                remoteDataSource: required(resolver, RemoteDataSourceProtocol.self),
+                localeDataSource: required(resolver, LocaleDataSourceProtocol.self)
             )
         }
 

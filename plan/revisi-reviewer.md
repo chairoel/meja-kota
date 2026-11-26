@@ -141,7 +141,7 @@ Butir 2 dan butir 3 bertemu di method `request`. Kerjakan butir 2 lebih dulu, la
 
 ### Status
 
-Belum dikerjakan.
+Selesai. Repository bergantung pada `RemoteDataSourceProtocol` dan `LocaleDataSourceProtocol`. `RemoteDataSource` menerima `Session`. Tes repository memakai data source palsu.
 
 ## 4. Pindahkan path gambar favorit ke Data
 

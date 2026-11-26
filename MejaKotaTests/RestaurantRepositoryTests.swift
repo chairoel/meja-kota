@@ -1,0 +1,157 @@
+import Combine
+import XCTest
+@testable import MejaKota
+
+final class RestaurantRepositoryTests: XCTestCase {
+    func testGetRestaurantsMapsTheListResponse() {
+        let remote = FakeRemoteDataSource()
+        remote.restaurantsResult = .success(
+            RestaurantsResponse(
+                error: false,
+                message: nil,
+                count: 1,
+                restaurants: [
+                    RestaurantResponse(
+                        id: "rqdv5juczeskfw1e867",
+                        name: "Melting Pot",
+                        description: nil,
+                        pictureId: "14",
+                        city: "Medan",
+                        rating: 4.2
+                    )
+                ]
+            )
+        )
+        let repository = RestaurantRepository(
+            remoteDataSource: remote,
+            localeDataSource: FakeLocaleDataSource()
+        )
+
+        let result = waitFor(repository.getRestaurants())
+
+        guard case .success(let restaurants) = result else {
+            XCTFail("Expected the mapped restaurant list.")
+            return
+        }
+        XCTAssertEqual(
+            restaurants,
+            [
+                Restaurant(
+                    id: "rqdv5juczeskfw1e867",
+                    name: "Melting Pot",
+                    city: "Medan",
+                    rating: 4.2,
+                    imageURL: URL(string: "https://restaurant-api.dicoding.dev/images/medium/14")
+                )
+            ]
+        )
+    }
+
+    func testAddFavoriteThenReadItBack() {
+        let restaurant = Restaurant(
+            id: "rqdv5juczeskfw1e867",
+            name: "Melting Pot",
+            city: "Medan",
+            rating: 4.2,
+            imageURL: URL(string: "https://restaurant-api.dicoding.dev/images/medium/14")
+        )
+        let repository = RestaurantRepository(
+            remoteDataSource: FakeRemoteDataSource(),
+            localeDataSource: FakeLocaleDataSource()
+        )
+
+        let added = waitFor(repository.addFavorite(restaurant))
+        guard case .success = added else {
+            XCTFail("Expected the favorite to be saved.")
+            return
+        }
+
+        let stored = waitFor(repository.getFavorites())
+        guard case .success(let favorites) = stored else {
+            XCTFail("Expected the saved favorite.")
+            return
+        }
+        XCTAssertEqual(favorites, [restaurant])
+    }
+
+    private func waitFor<T>(_ publisher: AnyPublisher<T, Error>) -> Result<T, Error>? {
+        let finished = expectation(description: "publisher finished")
+        var output: Result<T, Error>?
+        let cancellable = publisher.sink { completion in
+            if case .failure(let error) = completion {
+                output = .failure(error)
+            }
+            finished.fulfill()
+        } receiveValue: { value in
+            output = .success(value)
+        }
+        wait(for: [finished], timeout: 1)
+        cancellable.cancel()
+        return output
+    }
+}
+
+private enum FakeRepositoryError: Error {
+    case unused
+}
+
+private final class FakeRemoteDataSource: RemoteDataSourceProtocol {
+    var restaurantsResult: Result<RestaurantsResponse, Error> = .success(
+        RestaurantsResponse(error: false, message: nil, count: 0, restaurants: [])
+    )
+
+    func getRestaurants() -> AnyPublisher<RestaurantsResponse, Error> {
+        publisher(for: restaurantsResult)
+    }
+
+    func searchRestaurants(query: String) -> AnyPublisher<RestaurantSearchResponse, Error> {
+        Fail(error: FakeRepositoryError.unused).eraseToAnyPublisher()
+    }
+
+    func getRestaurant(id: String) -> AnyPublisher<RestaurantDetailResponse, Error> {
+        Fail(error: FakeRepositoryError.unused).eraseToAnyPublisher()
+    }
+
+    private func publisher<T>(for result: Result<T, Error>) -> AnyPublisher<T, Error> {
+        switch result {
+        case .success(let value):
+            return Just(value)
+                .setFailureType(to: Error.self)
+                .eraseToAnyPublisher()
+        case .failure(let error):
+            return Fail(error: error).eraseToAnyPublisher()
+        }
+    }
+}
+
+private final class FakeLocaleDataSource: LocaleDataSourceProtocol {
+    private var records: [FavoriteRestaurantRecord] = []
+
+    func getFavorites() -> AnyPublisher<[FavoriteRestaurantRecord], Error> {
+        Just(records)
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+    }
+
+    func isFavorite(id: String) -> AnyPublisher<Bool, Error> {
+        let isStored = records.contains { $0.id == id }
+        return Just(isStored)
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+    }
+
+    func addFavorite(_ record: FavoriteRestaurantRecord) -> AnyPublisher<Void, Error> {
+        records.removeAll { $0.id == record.id }
+        records.append(record)
+        return Just(())
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+    }
+
+    func removeFavorite(id: String) -> AnyPublisher<Void, Error> {
+        records.removeAll { $0.id == id }
+        return Just(())
+            .setFailureType(to: Error.self)
+            .eraseToAnyPublisher()
+    }
+}

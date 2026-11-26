@@ -11,11 +11,16 @@ nonisolated enum RemoteDataError: Error {
     case rejected
 }
 
-final class RemoteDataSource {
+nonisolated final class RemoteDataSource: RemoteDataSourceProtocol {
     private let baseURL: String
+    private let session: Session
 
-    init(baseURL: String = "https://restaurant-api.dicoding.dev") {
+    init(
+        baseURL: String = "https://restaurant-api.dicoding.dev",
+        session: Session = .default
+    ) {
         self.baseURL = baseURL
+        self.session = session
     }
 
     func getRestaurants() -> AnyPublisher<RestaurantsResponse, Error> {
@@ -39,7 +44,7 @@ final class RemoteDataSource {
             return Fail(error: RemoteDataError.invalidURL).eraseToAnyPublisher()
         }
 
-        return AF.request(url, method: .get, parameters: parameters, encoding: URLEncoding.default)
+        return session.request(url, method: .get, parameters: parameters, encoding: URLEncoding.default)
             .validate(statusCode: 200..<300)
             .publishDecodable(type: Response.self)
             .tryMap { response in

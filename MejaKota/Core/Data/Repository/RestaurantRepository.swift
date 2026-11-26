@@ -2,10 +2,10 @@ import Combine
 import Foundation
 
 final class RestaurantRepository: RestaurantRepositoryProtocol {
-    private let remoteDataSource: RemoteDataSource
-    private let localeDataSource: LocaleDataSource
+    private let remoteDataSource: RemoteDataSourceProtocol
+    private let localeDataSource: LocaleDataSourceProtocol
 
-    init(remoteDataSource: RemoteDataSource, localeDataSource: LocaleDataSource) {
+    init(remoteDataSource: RemoteDataSourceProtocol, localeDataSource: LocaleDataSourceProtocol) {
         self.remoteDataSource = remoteDataSource
         self.localeDataSource = localeDataSource
     }
