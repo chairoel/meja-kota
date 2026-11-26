@@ -14,11 +14,25 @@ final class FavoriteInteractorTests: XCTestCase {
         let repository = FakeRestaurantRepository()
         let interactor = FavoriteInteractor(repository: repository)
 
+        let before = waitFor(interactor.isFavorite(id: restaurant.id))
+        guard case .success(let wasFavorite) = before else {
+            XCTFail("Expected the favorite status before saving.")
+            return
+        }
+        XCTAssertFalse(wasFavorite)
+
         let added = waitFor(interactor.addFavorite(restaurant))
         guard case .success = added else {
             XCTFail("Expected the favorite to be saved.")
             return
         }
+
+        let whileStored = waitFor(interactor.isFavorite(id: restaurant.id))
+        guard case .success(let isFavorite) = whileStored else {
+            XCTFail("Expected the favorite status after saving.")
+            return
+        }
+        XCTAssertTrue(isFavorite)
 
         let stored = waitFor(interactor.getFavorites())
         guard case .success(let favorites) = stored else {
@@ -39,6 +53,13 @@ final class FavoriteInteractorTests: XCTestCase {
             return
         }
         XCTAssertTrue(remaining.isEmpty)
+
+        let afterStatus = waitFor(interactor.isFavorite(id: restaurant.id))
+        guard case .success(let remainsFavorite) = afterStatus else {
+            XCTFail("Expected the favorite status after removal.")
+            return
+        }
+        XCTAssertFalse(remainsFavorite)
     }
 
     private func waitFor<T>(_ publisher: AnyPublisher<T, Error>) -> Result<T, Error>? {

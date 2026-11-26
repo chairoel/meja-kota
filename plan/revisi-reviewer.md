@@ -275,7 +275,7 @@ Tidak ada perubahan produksi. `waitFor` yang sudah ada dipakai lagi.
 
 ### Status
 
-Belum dikerjakan.
+Selesai. `testAddThenReadThenRemove` memeriksa `isFavorite`: `false` sebelum ditambah, `true` sesudahnya, dan `false` setelah dihapus.
 
 ## 8. Hapus kelas tes yang kosong
 
