@@ -1,6 +1,5 @@
 nonisolated struct RestaurantDetailResponse: Decodable, APIEnvelope, Sendable {
     let error: Bool
-    let message: String?
     let restaurant: RestaurantDetailItemResponse
 }
 

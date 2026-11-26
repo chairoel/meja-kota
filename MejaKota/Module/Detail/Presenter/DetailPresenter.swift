@@ -1,5 +1,5 @@
 import Combine
-import Foundation
+import Dispatch
 
 final class DetailPresenter: ObservableObject {
     @Published private(set) var state: ViewState<RestaurantDetail> = .loading

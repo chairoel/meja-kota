@@ -38,6 +38,8 @@ fi
 
 Bila `swiftlint` tidak ada, build harus tetap berhasil.
 
+`swiftlint lint` tidak menjalankan `analyzer_rules`. `unused_import` dan `unused_declaration` dicek dengan `swiftlint analyze --compiler-log-path` setelah `xcodebuild clean build`. Jangan memanggil `xcodebuild` dari dalam Run Script, karena skrip itu bagian dari build yang sama.
+
 ## Folder
 
 Buat berkas Swift kosong yang cukup untuk menahan folder. Satu tipe utama per berkas.

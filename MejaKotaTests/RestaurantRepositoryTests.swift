@@ -8,13 +8,10 @@ final class RestaurantRepositoryTests: XCTestCase {
         remote.restaurantsResult = .success(
             RestaurantsResponse(
                 error: false,
-                message: nil,
-                count: 1,
                 restaurants: [
                     RestaurantResponse(
                         id: "rqdv5juczeskfw1e867",
                         name: "Melting Pot",
-                        description: nil,
                         pictureId: "14",
                         city: "Medan",
                         rating: 4.2
@@ -79,7 +76,6 @@ final class RestaurantRepositoryTests: XCTestCase {
         remote.detailResult = .success(
             RestaurantDetailResponse(
                 error: false,
-                message: nil,
                 restaurant: RestaurantDetailItemResponse(
                     id: "rqdv5juczeskfw1e867",
                     name: "Melting Pot",
@@ -138,7 +134,7 @@ private enum FakeRepositoryError: Error {
 
 private final class FakeRemoteDataSource: RemoteDataSourceProtocol {
     var restaurantsResult: Result<RestaurantsResponse, Error> = .success(
-        RestaurantsResponse(error: false, message: nil, count: 0, restaurants: [])
+        RestaurantsResponse(error: false, restaurants: [])
     )
     var detailResult: Result<RestaurantDetailResponse, Error> = .failure(FakeRepositoryError.unused)
 
