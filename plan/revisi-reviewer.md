@@ -297,7 +297,7 @@ Hapus `MejaKotaTests/MejaKotaTests.swift`. Folder tes tersinkron ke target, jadi
 
 ### Status
 
-Belum dikerjakan.
+Selesai. `MejaKotaTests/MejaKotaTests.swift` dihapus. Tes yang bermakna tetap di file sendiri.
 
 ## 9. Jalankan aturan analyzer SwiftLint
 
