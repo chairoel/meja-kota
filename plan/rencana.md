@@ -133,7 +133,7 @@ Selesai bila layar nyaman dibaca di iPhone 16, potret, dan alur utama, detail, f
 
 ## Fase 15 — Arsip
 
-Status: belum.
+Status: selesai. `MejaKota-Submission.zip` di folder induk terbuka menjadi satu folder `MejaKota/` berisi proyek Xcode, tes, wireframe, dan `.swiftlint.yml`. Salinan itu berhasil di-build untuk simulator iPhone 16.
 
 Tujuan: berkas submission lengkap.
 

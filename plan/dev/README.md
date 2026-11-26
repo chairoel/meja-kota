@@ -58,4 +58,4 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | 12 | Selesai. Tab Tentang menampilkan Chairul Amri dan foto dari asset profilePhoto. |
 | 13 | Selesai. Kolom Cari restoran di Beranda mengganti daftar setelah jeda, kata kosong mengembalikan /list, dan kata yang tidak cocok menampilkan kalimat kosong. SearchInteractorTests tetap lulus. |
 | 14 | Selesai. Layar potret di iPhone 16 memakai aksen terracotta pada tab dan navigasi, gambar punya placeholder, dan alur daftar, detail, favorit, cari, serta tentang tetap berjalan. MejaKotaTests lulus. |
-| 15 | Belum. |
+| 15 | Selesai. `MejaKota-Submission.zip` terbuka menjadi satu folder `MejaKota/` dan salinannya berhasil di-build untuk iPhone 16. |

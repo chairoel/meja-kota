@@ -39,4 +39,4 @@ Zip terbuka menjadi satu folder `MejaKota/` yang berisi proyek Xcode, tes, wiref
 
 ## Status pengerjaan
 
-Belum.
+Selesai. `MejaKota-Submission.zip` di folder induk terbuka menjadi satu folder `MejaKota/` berisi proyek, tes, lima PNG wireframe, dan `.swiftlint.yml`. `unzip -l` tidak memuat `plan/`, `.cursor/`, `.git/`, `.DS_Store`, `xcuserdata/`, atau zip lain. Salinan di dalam zip berhasil di-build untuk simulator iPhone 16 (iOS 18.3.1).
