@@ -1,6 +1,6 @@
 # Revisi dari reviewer
 
-Rencana saja. Kode belum diubah. Setiap komentar baru ditambahkan di bawah, lalu dikerjakan satu per satu setelah kamu minta.
+Dikerjakan satu per satu setelah diminta. Butir yang belum berstatus selesai belum diubah di kode.
 
 ## 1. Ganti swizzling tab bar dengan modifier SwiftUI
 
@@ -38,7 +38,7 @@ Animasi bawaan sistem boleh berbeda dari versi swizzling. Perbedaan itu diterima
 
 ### Status
 
-Belum dikerjakan.
+Selesai. `TabBarPushHiding` dihapus. `NavigationStack` tetap di dalam tiap tab. `DetailView` memakai `.toolbarVisibility(.hidden, for: .tabBar)`.
 
 ## 2. Batalkan request Alamofire saat subscription dibatalkan
 
