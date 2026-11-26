@@ -89,7 +89,7 @@ Saat butir ini dikerjakan, satu kalimat di `.cursor/rules/architecture-meja-kota
 
 ### Status
 
-Belum dikerjakan.
+Selesai. `request` memakai `publishDecodable`. URL yang tidak valid tetap `Fail` dengan `RemoteDataError.invalidURL`.
 
 ## 3. Abstraksi data source pada RestaurantRepository
 

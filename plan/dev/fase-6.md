@@ -29,7 +29,7 @@ MejaKota/Core/DI/AppContainer.swift
 
 ## RemoteDataSource
 
-Metode mengembalikan `AnyPublisher`. Permintaan memakai Alamofire di dalam `Future`, lalu `eraseToAnyPublisher()`.
+Metode mengembalikan `AnyPublisher`. Permintaan memakai publisher Combine Alamofire lewat `publishDecodable`, lalu `eraseToAnyPublisher()`. Membatalkan subscription ikut membatalkan request.
 
 - `getRestaurants()` meminta `/list`
 - `searchRestaurants(query:)` meminta `/search` dengan query `q`

@@ -35,27 +35,21 @@ final class RemoteDataSource {
         parameters: Parameters? = nil
     ) -> AnyPublisher<Response, Error> {
         let urlString = baseURL + path
-        return Future { promise in
-            guard let url = URL(string: urlString) else {
-                promise(.failure(RemoteDataError.invalidURL))
-                return
-            }
-
-            AF.request(url, method: .get, parameters: parameters, encoding: URLEncoding.default)
-                .validate(statusCode: 200..<300)
-                .responseDecodable(of: Response.self) { response in
-                    switch response.result {
-                    case let .success(decoded):
-                        if decoded.error {
-                            promise(.failure(RemoteDataError.rejected))
-                        } else {
-                            promise(.success(decoded))
-                        }
-                    case let .failure(error):
-                        promise(.failure(error))
-                    }
-                }
+        guard let url = URL(string: urlString) else {
+            return Fail(error: RemoteDataError.invalidURL).eraseToAnyPublisher()
         }
-        .eraseToAnyPublisher()
+
+        return AF.request(url, method: .get, parameters: parameters, encoding: URLEncoding.default)
+            .validate(statusCode: 200..<300)
+            .publishDecodable(type: Response.self)
+            .tryMap { response in
+                let decoded = try response.result.get()
+                if decoded.error {
+                    throw RemoteDataError.rejected
+                }
+                return decoded
+            }
+            .mapError { $0 as Error }
+            .eraseToAnyPublisher()
     }
 }
