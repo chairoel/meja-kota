@@ -87,4 +87,4 @@ Modul Home, Detail, Favorite, dan Common. CI. Publikasi Core.
 
 ## Status pengerjaan
 
-Belum dikerjakan.
+Selesai. Package Core lokal dipakai aplikasi dan tes. Daftar dari API tetap tampil di iPhone 16, detail Melting Pot terbuka, dan tes MejaKotaTests lulus.

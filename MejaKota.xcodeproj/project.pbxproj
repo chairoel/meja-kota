@@ -11,6 +11,8 @@
 		000000000000000000000322 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000312 /* RealmSwift */; };
 		000000000000000000000323 /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000313 /* Swinject */; };
 		000000000000000000000324 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000314 /* RealmSwift */; };
+		13BBC3C630BD3A4A00B1B61C /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000315 /* Core */; };
+		13BBC3C730BD3A4A00B1B61C /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000316 /* Core */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -45,6 +47,7 @@
 		000000000000000130000000 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				13BBC3C630BD3A4A00B1B61C /* Core in Frameworks */,
 				000000000000000000000321 /* Alamofire in Frameworks */,
 				000000000000000000000322 /* RealmSwift in Frameworks */,
 				000000000000000000000323 /* Swinject in Frameworks */,
@@ -53,6 +56,7 @@
 		000000000000000230000000 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				13BBC3C730BD3A4A00B1B61C /* Core in Frameworks */,
 				000000000000000000000324 /* RealmSwift in Frameworks */,
 			);
 		};
@@ -99,6 +103,7 @@
 				000000000000000000000311 /* Alamofire */,
 				000000000000000000000312 /* RealmSwift */,
 				000000000000000000000313 /* Swinject */,
+				000000000000000000000315 /* Core */,
 			);
 			productName = MejaKota;
 			productReference = 000000000000000000000120 /* MejaKota.app */;
@@ -123,6 +128,7 @@
 			name = MejaKotaTests;
 			packageProductDependencies = (
 				000000000000000000000314 /* RealmSwift */,
+				000000000000000000000316 /* Core */,
 			);
 			productName = MejaKotaTests;
 			productReference = 000000000000000000000121 /* MejaKotaTests.xctest */;
@@ -160,6 +166,7 @@
 				000000000000000000000301 /* XCRemoteSwiftPackageReference "Alamofire" */,
 				000000000000000000000302 /* XCRemoteSwiftPackageReference "realm-swift" */,
 				000000000000000000000303 /* XCRemoteSwiftPackageReference "Swinject" */,
+				000000000000000000000304 /* XCLocalSwiftPackageReference "Packages/Core" */,
 			);
 			preferredProjectObjectVersion = 90;
 			productRefGroup = 000000000000000000000020 /* Products */;
@@ -504,6 +511,13 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		000000000000000000000304 /* XCLocalSwiftPackageReference "Packages/Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Core;
+		};
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		000000000000000000000301 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -551,6 +565,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 000000000000000000000302 /* XCRemoteSwiftPackageReference "realm-swift" */;
 			productName = RealmSwift;
+		};
+		000000000000000000000315 /* Core */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000304 /* XCLocalSwiftPackageReference "Packages/Core" */;
+			productName = Core;
+		};
+		000000000000000000000316 /* Core */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000304 /* XCLocalSwiftPackageReference "Packages/Core" */;
+			productName = Core;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

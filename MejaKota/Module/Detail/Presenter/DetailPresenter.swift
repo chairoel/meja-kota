@@ -1,4 +1,5 @@
 import Combine
+import Core
 import Dispatch
 
 final class DetailPresenter: ObservableObject {

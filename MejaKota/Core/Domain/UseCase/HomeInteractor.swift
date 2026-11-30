@@ -1,10 +1,14 @@
 import Combine
+import Core
 
 protocol HomeUseCase {
     func getRestaurants() -> AnyPublisher<[Restaurant], Error>
 }
 
-final class HomeInteractor: HomeUseCase {
+final class HomeInteractor: HomeUseCase, UseCase {
+    typealias Request = Void
+    typealias Response = [Restaurant]
+
     private let repository: RestaurantRepositoryProtocol
 
     init(repository: RestaurantRepositoryProtocol) {
@@ -13,5 +17,9 @@ final class HomeInteractor: HomeUseCase {
 
     func getRestaurants() -> AnyPublisher<[Restaurant], Error> {
         repository.getRestaurants()
+    }
+
+    func execute(request _: Void?) -> AnyPublisher<[Restaurant], Error> {
+        getRestaurants()
     }
 }

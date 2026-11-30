@@ -1,11 +1,15 @@
 import Combine
+import Core
 import Foundation
 
 protocol SearchUseCase {
     func search(query: String) -> AnyPublisher<[Restaurant], Error>
 }
 
-final class SearchInteractor: SearchUseCase {
+final class SearchInteractor: SearchUseCase, UseCase {
+    typealias Request = String
+    typealias Response = [Restaurant]
+
     private let repository: RestaurantRepositoryProtocol
 
     init(repository: RestaurantRepositoryProtocol) {
@@ -20,5 +24,9 @@ final class SearchInteractor: SearchUseCase {
                 .eraseToAnyPublisher()
         }
         return repository.searchRestaurants(query: trimmedQuery)
+    }
+
+    func execute(request: String?) -> AnyPublisher<[Restaurant], Error> {
+        search(query: request ?? "")
     }
 }

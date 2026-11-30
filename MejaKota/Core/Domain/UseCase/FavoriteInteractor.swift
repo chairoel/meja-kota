@@ -1,4 +1,5 @@
 import Combine
+import Core
 
 protocol FavoriteUseCase {
     func getFavorites() -> AnyPublisher<[Restaurant], Error>
@@ -7,7 +8,10 @@ protocol FavoriteUseCase {
     func removeFavorite(id: String) -> AnyPublisher<Void, Error>
 }
 
-final class FavoriteInteractor: FavoriteUseCase {
+final class FavoriteInteractor: FavoriteUseCase, UseCase {
+    typealias Request = Void
+    typealias Response = [Restaurant]
+
     private let repository: RestaurantRepositoryProtocol
 
     init(repository: RestaurantRepositoryProtocol) {
@@ -28,5 +32,9 @@ final class FavoriteInteractor: FavoriteUseCase {
 
     func removeFavorite(id: String) -> AnyPublisher<Void, Error> {
         repository.removeFavorite(id: id)
+    }
+
+    func execute(request _: Void?) -> AnyPublisher<[Restaurant], Error> {
+        getFavorites()
     }
 }

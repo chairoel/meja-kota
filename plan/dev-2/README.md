@@ -80,7 +80,7 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 
 | Fase | Status |
 |---|---|
-| 1 | Belum dikerjakan. |
+| 1 | Selesai. Package Core lokal terpasang, daftar API tetap tampil, tes domain lulus. |
 | 2 | Belum dikerjakan. |
 | 3 | Belum dikerjakan. |
 | 4 | Belum dikerjakan. |

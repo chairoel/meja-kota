@@ -1,4 +1,5 @@
 import Combine
+import Core
 
 protocol RestaurantRepositoryProtocol {
     func getRestaurants() -> AnyPublisher<[Restaurant], Error>
