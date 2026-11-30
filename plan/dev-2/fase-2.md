@@ -1,0 +1,41 @@
+# Fase 2 — Modul Home
+
+Tujuan: daftar dan pencarian pindah ke package Home. Beranda tetap satu layar.
+
+## Package
+
+Buat `Packages/Home`. Produknya bernama `Home`. Dependency: Core lewat path `../Core`, dan Alamofire dengan versi yang sama dengan yang sudah ter-resolve di aplikasi.
+
+Pindahkan ke Home dan jadikan `public` yang perlu dilihat aplikasi:
+
+- use case daftar dan pencarian, beserta interactornya
+- response, mapper, dan remote data source untuk `GET /list` dan `GET /search`
+- `HomePresenter`, `HomeView`, `RestaurantRow`, dan state tampilan daftar
+
+Host API tetap `https://restaurant-api.dicoding.dev`. Jangan menggandakan kontrak di luar [api-restaurant.md](../api-restaurant.md).
+
+Aplikasi mengimpor `Home`. `AppContainer` membuat use case dan presenter dari tipe Home. Hapus berkas yang sudah pindah dari `MejaKota/`.
+
+## Yang tidak berubah
+
+- Detail, favorit, about, dan tab.
+- Kolom pencarian tetap di Beranda, dengan jeda 400 ms dan pembatalan permintaan lama.
+- Baris tetap menampilkan nama, gambar, kota, dan peringkat.
+
+## Cek
+
+1. Jalankan `MejaKotaTests`.
+2. Di iPhone 16, daftar dari `GET /list` tampil.
+3. Kata `kafe` mengganti daftar setelah jeda. Kata kosong mengembalikan daftar awal. Kata yang tidak cocok menampilkan keadaan kosong, bukan kegagalan jaringan.
+
+## Selesai bila
+
+Berkas daftar dan pencarian tidak lagi ada di target aplikasi. Beranda tetap memuat, gagal, dan mencari seperti submission awal.
+
+## Belum dikerjakan
+
+Modul Detail, Favorite, dan Common. CI. Publikasi Core.
+
+## Status pengerjaan
+
+Belum dikerjakan.

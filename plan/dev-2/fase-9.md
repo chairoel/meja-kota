@@ -1,0 +1,29 @@
+# Fase 9 — CI menjalankan tes dan SwiftLint
+
+Tujuan: workflow yang sudah lulus juga menjalankan tes dan pemeriksaan gaya kode.
+
+## Tambahan pada workflow fase 8
+
+- Jalankan `MejaKotaTests` pada simulator yang sama dengan build.
+- Jalankan SwiftLint. Aturan yang dimatikan di `.swiftlint.yml` tidak ditambah pada fase ini.
+- Simpan hasil tes sebagai artifact workflow bila runner mendukungnya.
+
+Code coverage boleh diaktifkan pada perintah `xcodebuild test`. Codecov tidak wajib bila laporan tes sudah terlihat di log Actions. SwiftLint pada workflow ini memenuhi analisis code style.
+
+## Cek
+
+1. Push perubahan workflow.
+2. Run terakhir lulus, dan lognya memuat tes yang lulus serta SwiftLint.
+3. Bila SwiftLint gagal, perbaiki kode yang diperingatkan. Jangan mematikan aturan hanya agar CI hijau.
+
+## Selesai bila
+
+Satu run CI terakhir lulus untuk build, tes, dan SwiftLint. Tautan run itu yang nanti ditulis di kolom Catatan.
+
+## Belum dikerjakan
+
+Publikasi Core dan arsip.
+
+## Status pengerjaan
+
+Belum dikerjakan.

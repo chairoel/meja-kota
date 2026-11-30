@@ -1,0 +1,37 @@
+# Fase 8 — CI build lulus
+
+Tujuan: commit yang didorong ke GitHub membangun aplikasi di GitHub Actions, dan proses terakhir berstatus lulus.
+
+## Sebelum workflow
+
+1. Bila proyek belum punya remote GitHub, berhenti dan minta URL repository kepada pengguna. Jangan membuat repository baru tanpa diminta.
+2. Share scheme `MejaKota`. Buka Manage Schemes, lepas centang Shared, pasang kembali, lalu commit folder `xcshareddata`.
+3. Pastikan nama scheme pada workflow sama dengan nama scheme Xcode.
+
+## Workflow
+
+Tambahkan workflow GitHub Actions untuk macOS. Perintahnya membangun skema `MejaKota` untuk simulator, dengan penandatanganan dimatikan.
+
+Jangan menyalin destination latihan kelas `iPhone 12 Pro Max, OS=16.1`. Pilih simulator iPhone yang benar-benar ada di image runner, dengan iOS 18 atau yang lebih baru. Deployment target proyek tetap 18.0.
+
+Bila image runner tidak memuat Xcode yang mampu membuka proyek ini, catat nama image dan versi Xcode yang gagal di status fase. Jangan menurunkan deployment target untuk memaksa lulus.
+
+## Cek
+
+1. Push branch yang berisi workflow dan scheme yang di-share.
+2. Buka halaman Actions untuk commit itu.
+3. Run terakhir berwarna lulus.
+
+Aplikasi yang jalan di laptop tidak menggantikan status ini.
+
+## Selesai bila
+
+Run CI terakhir untuk commit yang didorong berstatus lulus, dan tautan run itu bisa dibuka tanpa login Codemagic.
+
+## Belum dikerjakan
+
+Tes dan SwiftLint di CI, publikasi Core, serta arsip.
+
+## Status pengerjaan
+
+Belum dikerjakan.

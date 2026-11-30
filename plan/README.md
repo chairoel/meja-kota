@@ -7,9 +7,11 @@ Urutan baca:
 1. [keputusan.md](keputusan.md) — apa yang sudah dipilih
 2. [kriteria.md](kriteria.md) — syarat lulus, alasan ditolak, dan saran nilai
 3. [rencana.md](rencana.md) — urutan pengerjaan
-4. [dev/](dev/README.md) — langkah kerja tiap fase
+4. [dev/](dev/README.md) — langkah kerja submission awal, fase 1–15
 5. [api-restaurant.md](api-restaurant.md) — bentuk data yang dipakai
 6. [lingkungan.md](lingkungan.md) — Xcode, simulator, dan batas laptop ini
+7. [submission-akhir.md](submission-akhir.md) — ketentuan capstone setelah submission awal
+8. [dev-2/](dev-2/README.md) — langkah kerja submission akhir, fase 1–11
 
 ## Lokasi
 
@@ -19,7 +21,8 @@ Workspace Cursor dan root proyek Xcode adalah folder yang sama.
 Menjadi iOS Developer Expert/          workspace Cursor dan root proyek Xcode
   .cursor/                            aturan dan skill
   plan/                               berkas agent, jangan dimasukkan ke zip
-    dev/                              langkah kerja tiap fase
+    dev/                              langkah kerja submission awal
+    dev-2/                            langkah kerja submission akhir
   MejaKota.xcodeproj
   MejaKota/                           sumber aplikasi, tersinkron ke target
   MejaKotaTests/                      dibuat pada fase 1
@@ -37,7 +40,7 @@ Aturan di `.cursor/rules/` selalu berlaku dan ditulis dalam bahasa Inggris: subm
 
 ## Cara mengerjakan
 
-Kerjakan satu fase di [rencana.md](rencana.md). Setelah satu fase selesai, berhenti dan jelaskan apa yang berubah. Jangan menulis seluruh aplikasi dalam satu giliran.
+Kerjakan satu fase di [rencana.md](rencana.md) untuk submission awal. Fase itu sudah selesai. Submission akhir dikerjakan satu fase di [dev-2/](dev-2/README.md). Setelah satu fase selesai, berhenti dan jelaskan apa yang berubah. Jangan menulis seluruh aplikasi dalam satu giliran.
 
 Pengguna ingin proses belajar tetap ada. Perubahan kode disertai alasan singkat yang bisa diikuti pemula.
 
