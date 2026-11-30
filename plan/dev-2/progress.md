@@ -1,8 +1,8 @@
 # Progress submission akhir Meja Kota
 
-Dibuat 30 November 2026. Baca berkas ini sebelum menelusuri proyek. Jangan mengulang submission awal di `plan/dev/` dan jangan mengulang fase 1–8 di `plan/dev-2/`.
+Dibuat 30 November 2026. Baca berkas ini sebelum menelusuri proyek. Jangan mengulang submission awal di `plan/dev/` dan jangan mengulang fase 1–9 di `plan/dev-2/`.
 
-Lanjut dari **fase 9** di [fase-9.md](fase-9.md). Kerjakan satu fase, lalu berhenti. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
+Lanjut dari **fase 10** di [fase-10.md](fase-10.md). Kerjakan satu fase, lalu berhenti. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
 
 Commit lokal terakhir yang memuat fase 4: `f2d2440` — `feat: pindahkan favorit dan Realm ke package Favorite lokal`, branch `main`.
 
@@ -22,8 +22,9 @@ Branch `dev` menyimpan seluruh kerja saat ini, termasuk `plan/`, `.cursor/`, dan
 | 6 | Package `Packages/Common`. Tabel `en` dan `id`. Helper `localized(identifier:)` membaca bundle Common, lalu bundle pemanggil bila identifier tidak ketemu. Kalimat memuat, gagal, coba lagi, kota kosong, dan peringkat kosong dipakai Home, Detail, dan Favorite. |
 | 7 | Gambar hubungan modul ada di `Wireframe/modul.png`. Kotak dan panah mengikuti dependency package. Lima PNG layar submission awal tidak diganti. |
 | 8 | CI build lulus di GitHub Actions untuk commit `c892f7b`: https://github.com/chairoel/meja-kota/actions/runs/46395637133. Image `xcode-27`, simulator iPhone 17 iOS 27.0. |
+| 9 | Tes `MejaKotaTests` dan SwiftLint 0.65.1 lulus di CI untuk commit `84ff9b1`: https://github.com/chairoel/meja-kota/actions/runs/46402662176. Hasil tes tersimpan sebagai artifact. |
 
-Fase 9–11 belum dikerjakan.
+Fase 10–11 belum dikerjakan.
 
 ## Bentuk sekarang
 
@@ -138,6 +139,6 @@ Tes favorit mengimpor modul `Favorite`, bukan `@testable import MejaKota`. Targe
 
 ## Fase berikutnya
 
-Fase 9 menambahkan tes `MejaKotaTests` dan SwiftLint ke workflow yang sudah lulus.
+Fase 10 memakai package Core dari GitHub dan menghapus salinan lokal.
 
-Setelah fase 9: Core dari GitHub, lalu arsip hanya bila diminta.
+Setelah fase 10: arsip hanya bila diminta.

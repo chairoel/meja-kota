@@ -32,4 +32,4 @@ Publikasi Core dan arsip.
 
 ## Status pengerjaan
 
-Belum dikerjakan.
+Selesai. Run terakhir untuk commit `84ff9b1` lulus: https://github.com/chairoel/meja-kota/actions/runs/46402662176. Langkah Test, unggah hasil tes, dan SwiftLint 0.65.1 berhasil pada simulator iPhone 17 iOS 27.0, sama dengan build. Aturan yang dimatikan di `.swiftlint.yml` tidak ditambah.
