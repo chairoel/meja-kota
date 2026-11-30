@@ -44,4 +44,4 @@ Tes dan SwiftLint di CI, publikasi Core, serta arsip.
 
 ## Status pengerjaan
 
-Belum dikerjakan.
+Selesai. Run terakhir untuk commit `c892f7b` berstatus lulus: https://github.com/chairoel/meja-kota/actions/runs/46395637133. Scheme `MejaKota` yang sudah di-share dibangun di image `xcode-27` untuk simulator iPhone 17, iOS 27.0, tanpa sertifikat. Deployment target tetap 18.0. Badge ada di README repository.
