@@ -187,7 +187,7 @@
 			packageReferences = (
 				000000000000000000000302 /* XCRemoteSwiftPackageReference "realm-swift" */,
 				000000000000000000000303 /* XCRemoteSwiftPackageReference "Swinject" */,
-				000000000000000000000304 /* XCLocalSwiftPackageReference "Packages/Core" */,
+				000000000000000000000304 /* XCRemoteSwiftPackageReference "meja-kota-core" */,
 				000000000000000000000305 /* XCLocalSwiftPackageReference "Packages/Home" */,
 				000000000000000000000306 /* XCLocalSwiftPackageReference "Packages/Detail" */,
 				000000000000000000000307 /* XCLocalSwiftPackageReference "Packages/Favorite" */,
@@ -545,10 +545,6 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		000000000000000000000304 /* XCLocalSwiftPackageReference "Packages/Core" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = Packages/Core;
-		};
 		000000000000000000000305 /* XCLocalSwiftPackageReference "Packages/Home" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Home;
@@ -568,6 +564,14 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		000000000000000000000304 /* XCRemoteSwiftPackageReference "meja-kota-core" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/chairoel/meja-kota-core";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
 		000000000000000000000302 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/realm/realm-swift";
@@ -604,12 +608,12 @@
 		};
 		000000000000000000000315 /* Core */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 000000000000000000000304 /* XCLocalSwiftPackageReference "Packages/Core" */;
+			package = 000000000000000000000304 /* XCRemoteSwiftPackageReference "meja-kota-core" */;
 			productName = Core;
 		};
 		000000000000000000000316 /* Core */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 000000000000000000000304 /* XCLocalSwiftPackageReference "Packages/Core" */;
+			package = 000000000000000000000304 /* XCRemoteSwiftPackageReference "meja-kota-core" */;
 			productName = Core;
 		};
 		000000000000000000000317 /* Home */ = {

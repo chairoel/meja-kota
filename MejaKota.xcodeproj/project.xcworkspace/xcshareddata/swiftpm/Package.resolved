@@ -1,5 +1,5 @@
 {
-  "originHash" : "4beece2b83d0bbd40a0e46e9f4b5374b60961dddcd5c3443a01f50bcd9d40a3f",
+  "originHash" : "723f7fc0aa1cf46611141aaec5b8c0f5f789a28b7f9073abc0d8cb48175e9fc3",
   "pins" : [
     {
       "identity" : "alamofire",
@@ -8,6 +8,15 @@
       "state" : {
         "revision" : "bda9ed57d72988a3a2ada33d824583541f86eac6",
         "version" : "5.12.2"
+      }
+    },
+    {
+      "identity" : "meja-kota-core",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/chairoel/meja-kota-core",
+      "state" : {
+        "revision" : "d538d4fe06a6b6c5cd0b9d66c40266ace4902c62",
+        "version" : "1.0.0"
       }
     },
     {
