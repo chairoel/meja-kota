@@ -31,3 +31,32 @@ jobs:
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
+
+      - name: Test
+        run: |
+          xcodebuild test \
+            -project MejaKota.xcodeproj \
+            -scheme MejaKota \
+            -destination 'platform=iOS Simulator,name=iPhone 17,OS=27.0' \
+            -only-testing:MejaKotaTests \
+            -enableCodeCoverage YES \
+            -resultBundlePath TestResults.xcresult \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: MejaKotaTests
+          path: TestResults.xcresult
+          if-no-files-found: ignore
+
+      - name: SwiftLint
+        run: |
+          curl -fsSL -o swiftlint.zip https://github.com/realm/SwiftLint/releases/download/0.65.1/portable_swiftlint.zip
+          unzip -o swiftlint.zip -d /tmp/swiftlint
+          chmod +x /tmp/swiftlint/swiftlint
+          /tmp/swiftlint/swiftlint version
+          /tmp/swiftlint/swiftlint lint
