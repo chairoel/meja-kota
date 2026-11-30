@@ -14,6 +14,7 @@ let package = Package(
         )
     ],
     dependencies: [
+        .package(path: "../Common"),
         .package(path: "../Core"),
         .package(url: "https://github.com/realm/realm-swift", from: "20.0.6")
     ],
@@ -21,6 +22,7 @@ let package = Package(
         .target(
             name: "Favorite",
             dependencies: [
+                "Common",
                 "Core",
                 .product(name: "RealmSwift", package: "realm-swift")
             ],

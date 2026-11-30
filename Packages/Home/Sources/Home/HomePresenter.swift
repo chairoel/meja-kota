@@ -1,4 +1,5 @@
 import Combine
+import Common
 import Core
 import Dispatch
 
@@ -12,7 +13,7 @@ public final class HomePresenter: ObservableObject {
     private var queryCancellables = Set<AnyCancellable>()
     private var requestCancellables = Set<AnyCancellable>()
     private var latestQuery = ""
-    private let loadFailureMessage = "Restoran gagal dimuat. Periksa koneksi, lalu coba lagi."
+    private let loadFailureMessage = CommonText.restaurantLoadFailed.localized()
 
     public init(homeUseCase: HomeUseCase, searchUseCase: SearchUseCase) {
         self.homeUseCase = homeUseCase

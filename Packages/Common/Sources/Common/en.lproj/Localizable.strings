@@ -1,0 +1,8 @@
+"loading_restaurants" = "Loading restaurants...";
+"retry" = "Try Again";
+"city_unavailable" = "City not available";
+"rating_unavailable" = "No rating yet";
+"restaurant_load_failed" = "Restaurants could not be loaded. Check the connection, then try again.";
+"favorite_load_failed" = "Favorites could not be loaded. Try again.";
+"favorite_remove_failed" = "The favorite could not be removed. Try again.";
+"detail_load_failed" = "The restaurant detail could not be loaded. Check the connection, then try again.";

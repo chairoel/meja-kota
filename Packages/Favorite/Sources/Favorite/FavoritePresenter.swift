@@ -1,4 +1,5 @@
 import Combine
+import Common
 import Core
 import Dispatch
 
@@ -7,8 +8,8 @@ public final class FavoritePresenter: ObservableObject {
 
     private let favoriteUseCase: FavoriteUseCase
     private var cancellables = Set<AnyCancellable>()
-    private let loadFailureMessage = "Favorit gagal dimuat. Coba lagi."
-    private let removeFailureMessage = "Favorit gagal dihapus. Coba lagi."
+    private let loadFailureMessage = CommonText.favoriteLoadFailed.localized()
+    private let removeFailureMessage = CommonText.favoriteRemoveFailed.localized()
 
     public init(favoriteUseCase: FavoriteUseCase) {
         self.favoriteUseCase = favoriteUseCase

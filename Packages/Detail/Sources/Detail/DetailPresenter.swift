@@ -1,4 +1,5 @@
 import Combine
+import Common
 import Core
 import Dispatch
 
@@ -13,7 +14,7 @@ public final class DetailPresenter: ObservableObject {
     private var favoriteCancellables = Set<AnyCancellable>()
     private var favoriteUpdateCancellables = Set<AnyCancellable>()
     private var isUpdatingFavorite = false
-    private let loadFailureMessage = "Detail restoran gagal dimuat. Periksa koneksi, lalu coba lagi."
+    private let loadFailureMessage = CommonText.detailLoadFailed.localized()
 
     public init(
         restaurantID: String,

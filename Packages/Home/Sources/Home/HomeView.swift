@@ -1,3 +1,4 @@
+import Common
 import Core
 import SwiftUI
 
@@ -38,7 +39,7 @@ public struct HomeView<Destination: View>: View {
             StatusContent {
                 VStack(spacing: 12) {
                     ProgressView()
-                    Text("Memuat restoran...")
+                    Text(CommonText.loadingRestaurants.localized())
                 }
             }
         case .failed(let message):
@@ -46,7 +47,7 @@ public struct HomeView<Destination: View>: View {
                 VStack(spacing: 12) {
                     Text(message)
                         .multilineTextAlignment(.center)
-                    Button("Coba Lagi") {
+                    Button(CommonText.retry.localized()) {
                         presenter.load()
                     }
                 }

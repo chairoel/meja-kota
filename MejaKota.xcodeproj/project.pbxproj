@@ -16,6 +16,8 @@
 		000000000000000000000328 /* Detail in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000320 /* Detail */; };
 		000000000000000000000333 /* Favorite in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000331 /* Favorite */; };
 		000000000000000000000334 /* Favorite in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000332 /* Favorite */; };
+		000000000000000000000341 /* Common in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000335 /* Common */; };
+		000000000000000000000342 /* Common in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000336 /* Common */; };
 		13BBC3C630BD3A4A00B1B61C /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000315 /* Core */; };
 		13BBC3C730BD3A4A00B1B61C /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000316 /* Core */; };
 /* End PBXBuildFile section */
@@ -53,6 +55,7 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				000000000000000000000333 /* Favorite in Frameworks */,
+				000000000000000000000341 /* Common in Frameworks */,
 				000000000000000000000327 /* Detail in Frameworks */,
 				000000000000000000000325 /* Home in Frameworks */,
 				13BBC3C630BD3A4A00B1B61C /* Core in Frameworks */,
@@ -64,6 +67,7 @@
 			isa = PBXFrameworksBuildPhase;
 			files = (
 				000000000000000000000334 /* Favorite in Frameworks */,
+				000000000000000000000342 /* Common in Frameworks */,
 				000000000000000000000328 /* Detail in Frameworks */,
 				000000000000000000000326 /* Home in Frameworks */,
 				13BBC3C730BD3A4A00B1B61C /* Core in Frameworks */,
@@ -116,6 +120,7 @@
 				000000000000000000000317 /* Home */,
 				000000000000000000000319 /* Detail */,
 				000000000000000000000331 /* Favorite */,
+				000000000000000000000335 /* Common */,
 			);
 			productName = MejaKota;
 			productReference = 000000000000000000000120 /* MejaKota.app */;
@@ -144,6 +149,7 @@
 				000000000000000000000318 /* Home */,
 				000000000000000000000320 /* Detail */,
 				000000000000000000000332 /* Favorite */,
+				000000000000000000000336 /* Common */,
 			);
 			productName = MejaKotaTests;
 			productReference = 000000000000000000000121 /* MejaKotaTests.xctest */;
@@ -174,6 +180,7 @@
 			knownRegions = (
 				en,
 				Base,
+				id,
 			);
 			mainGroup = 000000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
@@ -184,6 +191,7 @@
 				000000000000000000000305 /* XCLocalSwiftPackageReference "Packages/Home" */,
 				000000000000000000000306 /* XCLocalSwiftPackageReference "Packages/Detail" */,
 				000000000000000000000307 /* XCLocalSwiftPackageReference "Packages/Favorite" */,
+				000000000000000000000308 /* XCLocalSwiftPackageReference "Packages/Common" */,
 			);
 			preferredProjectObjectVersion = 90;
 			productRefGroup = 000000000000000000000020 /* Products */;
@@ -553,6 +561,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Favorite;
 		};
+		000000000000000000000308 /* XCLocalSwiftPackageReference "Packages/Common" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Common;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -629,6 +641,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 000000000000000000000307 /* XCLocalSwiftPackageReference "Packages/Favorite" */;
 			productName = Favorite;
+		};
+		000000000000000000000335 /* Common */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000308 /* XCLocalSwiftPackageReference "Packages/Common" */;
+			productName = Common;
+		};
+		000000000000000000000336 /* Common */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000308 /* XCLocalSwiftPackageReference "Packages/Common" */;
+			productName = Common;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

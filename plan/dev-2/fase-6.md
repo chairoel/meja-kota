@@ -41,4 +41,4 @@ Gambar hubungan modul, CI, dan publikasi Core.
 
 ## Status pengerjaan
 
-Belum dikerjakan.
+Selesai. Package Common menyimpan tabel Inggris dan Indonesia. Kalimat memuat, gagal, dan coba lagi dibaca dari bundle itu. Tes `MejaKotaTests` lulus. Di iPhone 16, keadaan memuat menampilkan "Memuat restoran...", kegagalan menampilkan "Restoran gagal dimuat. Periksa koneksi, lalu coba lagi." beserta "Coba Lagi", dan key tidak tampil mentah.

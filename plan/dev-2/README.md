@@ -85,7 +85,7 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | 3 | Selesai. Detail pindah ke modul Detail. Melting Pot terbuka dari id, hati menambah dan menghapus favorit, tes lulus. |
 | 4 | Selesai. Favorit dan Realm pindah ke modul Favorite. Tes lulus, dan alur hati Melting Pot di iPhone 16 berjalan. |
 | 5 | Selesai. Aplikasi utama hanya merakit layar dan About. Daftar, cari, detail, hati, favorit kosong, dan tentang berjalan di iPhone 16. Tes lulus. |
-| 6 | Belum dikerjakan. |
+| 6 | Selesai. Teks bersama ada di modul Common. Memuat, gagal, dan coba lagi tetap bahasa Indonesia di iPhone 16. Tes lulus. |
 | 7 | Belum dikerjakan. |
 | 8 | Belum dikerjakan. |
 | 9 | Belum dikerjakan. |

@@ -1,8 +1,8 @@
 # Progress submission akhir Meja Kota
 
-Dibuat 30 November 2026. Baca berkas ini sebelum menelusuri proyek. Jangan mengulang submission awal di `plan/dev/` dan jangan mengulang fase 1–5 di `plan/dev-2/`.
+Dibuat 30 November 2026. Baca berkas ini sebelum menelusuri proyek. Jangan mengulang submission awal di `plan/dev/` dan jangan mengulang fase 1–6 di `plan/dev-2/`.
 
-Lanjut dari **fase 6** di [fase-6.md](fase-6.md). Kerjakan satu fase, lalu berhenti. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
+Lanjut dari **fase 7** di [fase-7.md](fase-7.md). Kerjakan satu fase, lalu berhenti. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
 
 Commit lokal terakhir yang memuat fase 4: `f2d2440` — `feat: pindahkan favorit dan Realm ke package Favorite lokal`, branch `main`.
 
@@ -17,18 +17,20 @@ Commit lokal terakhir yang memuat fase 4: `f2d2440` — `feat: pindahkan favorit
 | 3 | Detail ada di `Packages/Detail`. Dibuka hanya dengan `id`. Detail tidak mengimpor Favorite. Hati memakai `RestaurantFavoriteUseCase` dari Core. |
 | 4 | Favorit dan Realm ada di `Packages/Favorite`. Tes `MejaKotaTests` lulus. Di iPhone 16 yang aplikasinya baru dihapus, hati Melting Pot menambah baris, menekan lagi menghapus, dan baris favorit membuka detail. |
 | 5 | Aplikasi utama hanya merakit. Yang tinggal: `MejaKotaApp`, `ContentView`, `AboutView`, `AppContainer`, dan aset. Sisa `ViewState` serta `StatusContent` di target aplikasi dihapus. Alamofire tidak lagi menjadi produk langsung target aplikasi. |
+| 6 | Package `Packages/Common`. Tabel `en` dan `id`. Helper `localized(identifier:)` membaca bundle Common, lalu bundle pemanggil bila identifier tidak ketemu. Kalimat memuat, gagal, coba lagi, kota kosong, dan peringkat kosong dipakai Home, Detail, dan Favorite. |
 
-Fase 6–11 belum dikerjakan.
+Fase 7–11 belum dikerjakan.
 
 ## Bentuk sekarang
 
 ```text
 Packages/Core          domain bersama dan protocol generik
+Packages/Common        tabel string Inggris dan Indonesia
 Packages/Home          daftar, pencarian, remote list/search, presenter, HomeView
 Packages/Detail        detail, remote detail, presenter, DetailView
 Packages/Favorite      Realm, locale, repository favorit, presenter, FavoriteView
-MejaKota/              composition root, tab, About, aset
-MejaKotaTests/         tes use case dan repository
+MejaKota/              composition root, tab, About, aset, bahasa Indonesia
+MejaKotaTests/         tes use case, repository, dan bundle Common
 ```
 
 Target aplikasi memakai folder tersinkron `MejaKota/`. Package tidak boleh diletakkan di dalam folder itu.
@@ -45,11 +47,12 @@ Yang ada di target aplikasi:
 
 ## Arah dependency
 
-- Core tidak mengimpor Alamofire, Realm, atau SwiftUI.
-- Home mengimpor Core dan Alamofire. Home tidak mengimpor Detail atau Favorite.
-- Detail mengimpor Core dan Alamofire. Detail tidak mengimpor Home atau Favorite.
-- Favorite mengimpor Core dan RealmSwift. Favorite tidak mengimpor Home atau Detail.
-- Aplikasi mengimpor Core, Home, Detail, dan Favorite.
+- Core tidak mengimpor Alamofire, Realm, SwiftUI, atau Common.
+- Common tidak mengimpor Alamofire, Realm, atau Core. Bahasa pengembangan `en`, nilai yang dibaca pengguna ada di `id`.
+- Home mengimpor Common, Core, dan Alamofire. Home tidak mengimpor Detail atau Favorite.
+- Detail mengimpor Common, Core, dan Alamofire. Detail tidak mengimpor Home atau Favorite.
+- Favorite mengimpor Common, Core, dan RealmSwift. Favorite tidak mengimpor Home atau Detail.
+- Aplikasi menautkan Common, Core, Home, Detail, dan Favorite. Scheme `MejaKota` menjalankan aplikasi dengan bahasa Indonesia, supaya framework mengikuti bahasa aplikasi utama.
 
 Navigasi antar modul ada di aplikasi, bukan di dalam modul fitur.
 
@@ -131,6 +134,6 @@ Tes favorit mengimpor modul `Favorite`, bukan `@testable import MejaKota`. Targe
 
 ## Fase berikutnya
 
-Fase 6 membuat teks bersama lewat modul Common. About tetap di aplikasi utama.
+Fase 7 membuat gambar hubungan modul di `Wireframe/modul.png`. Lima PNG layar submission awal tidak diganti.
 
-Setelah fase 6: gambar hubungan modul, CI build, CI tes dan SwiftLint, Core dari GitHub, lalu arsip hanya bila diminta.
+Setelah fase 7: CI build, CI tes dan SwiftLint, Core dari GitHub, lalu arsip hanya bila diminta.

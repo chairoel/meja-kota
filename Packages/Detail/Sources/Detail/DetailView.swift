@@ -1,3 +1,4 @@
+import Common
 import Core
 import SwiftUI
 
@@ -53,7 +54,7 @@ public struct DetailView: View {
                 VStack(spacing: 12) {
                     Text(message)
                         .multilineTextAlignment(.center)
-                    Button("Coba Lagi") {
+                    Button(CommonText.retry.localized()) {
                         presenter.load()
                     }
                 }
@@ -65,7 +66,7 @@ public struct DetailView: View {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(detail.name)
                             .font(.title2)
-                        Text(displayText(detail.city, missing: "Kota belum tersedia"))
+                        Text(displayText(detail.city, missing: CommonText.cityUnavailable.localized()))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                         ratingLabel(detail.rating)
@@ -163,7 +164,7 @@ public struct DetailView: View {
             .font(.subheadline)
             .foregroundStyle(.secondary)
         } else {
-            Text("Belum ada peringkat")
+            Text(CommonText.ratingUnavailable.localized())
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }

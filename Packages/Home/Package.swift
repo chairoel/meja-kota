@@ -14,6 +14,7 @@ let package = Package(
         )
     ],
     dependencies: [
+        .package(path: "../Common"),
         .package(path: "../Core"),
         .package(url: "https://github.com/Alamofire/Alamofire", from: "5.12.2")
     ],
@@ -21,6 +22,7 @@ let package = Package(
         .target(
             name: "Home",
             dependencies: [
+                "Common",
                 "Core",
                 "Alamofire"
             ],

@@ -1,3 +1,4 @@
+import Common
 import Core
 import SwiftUI
 
@@ -51,7 +52,7 @@ struct RestaurantRow: View {
     private var cityText: String {
         guard let city = restaurant.city?.trimmingCharacters(in: .whitespacesAndNewlines),
               !city.isEmpty else {
-            return "Kota belum tersedia"
+            return CommonText.cityUnavailable.localized()
         }
         return city
     }
@@ -66,7 +67,7 @@ struct RestaurantRow: View {
             .font(.subheadline)
             .foregroundStyle(.secondary)
         } else {
-            Text("Belum ada peringkat")
+            Text(CommonText.ratingUnavailable.localized())
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }

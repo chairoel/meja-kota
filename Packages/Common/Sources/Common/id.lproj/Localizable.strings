@@ -1,0 +1,8 @@
+"loading_restaurants" = "Memuat restoran...";
+"retry" = "Coba Lagi";
+"city_unavailable" = "Kota belum tersedia";
+"rating_unavailable" = "Belum ada peringkat";
+"restaurant_load_failed" = "Restoran gagal dimuat. Periksa koneksi, lalu coba lagi.";
+"favorite_load_failed" = "Favorit gagal dimuat. Coba lagi.";
+"favorite_remove_failed" = "Favorit gagal dihapus. Coba lagi.";
+"detail_load_failed" = "Detail restoran gagal dimuat. Periksa koneksi, lalu coba lagi.";
