@@ -1,12 +1,12 @@
 import Combine
 import Core
-@testable import MejaKota
+import Favorite
 
 enum FakeRestaurantError: Error, Equatable {
     case loadFailed
 }
 
-final class FakeRestaurantRepository: RestaurantRepositoryProtocol {
+nonisolated final class FakeRestaurantRepository: RestaurantRepositoryProtocol {
     private(set) var lastAddedFavorite: Restaurant?
     private(set) var lastRemovedFavoriteID: String?
     private(set) var storedFavorites: [Restaurant] = []

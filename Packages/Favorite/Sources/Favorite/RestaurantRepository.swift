@@ -2,14 +2,14 @@ import Combine
 import Core
 import Foundation
 
-final class RestaurantRepository: RestaurantRepositoryProtocol {
+public final class RestaurantRepository: RestaurantRepositoryProtocol {
     private let localeDataSource: LocaleDataSourceProtocol
 
-    init(localeDataSource: LocaleDataSourceProtocol) {
+    public init(localeDataSource: LocaleDataSourceProtocol) {
         self.localeDataSource = localeDataSource
     }
 
-    func getFavorites() -> AnyPublisher<[Restaurant], Error> {
+    public func getFavorites() -> AnyPublisher<[Restaurant], Error> {
         localeDataSource.getFavorites()
             .map { records in
                 records.map(Self.restaurant(from:))
@@ -17,15 +17,15 @@ final class RestaurantRepository: RestaurantRepositoryProtocol {
             .eraseToAnyPublisher()
     }
 
-    func isFavorite(id: String) -> AnyPublisher<Bool, Error> {
+    public func isFavorite(id: String) -> AnyPublisher<Bool, Error> {
         localeDataSource.isFavorite(id: id)
     }
 
-    func addFavorite(_ restaurant: Restaurant) -> AnyPublisher<Void, Error> {
+    public func addFavorite(_ restaurant: Restaurant) -> AnyPublisher<Void, Error> {
         localeDataSource.addFavorite(record(from: restaurant))
     }
 
-    func removeFavorite(id: String) -> AnyPublisher<Void, Error> {
+    public func removeFavorite(id: String) -> AnyPublisher<Void, Error> {
         localeDataSource.removeFavorite(id: id)
     }
 

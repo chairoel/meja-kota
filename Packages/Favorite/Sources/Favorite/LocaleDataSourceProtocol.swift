@@ -1,6 +1,6 @@
 import Combine
 
-nonisolated protocol LocaleDataSourceProtocol: AnyObject {
+public protocol LocaleDataSourceProtocol: AnyObject {
     func getFavorites() -> AnyPublisher<[FavoriteRestaurantRecord], Error>
     func isFavorite(id: String) -> AnyPublisher<Bool, Error>
     func addFavorite(_ record: FavoriteRestaurantRecord) -> AnyPublisher<Void, Error>

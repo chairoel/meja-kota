@@ -1,7 +1,7 @@
 import Foundation
 import RealmSwift
 
-nonisolated class FavoriteRestaurantObject: Object {
+public class FavoriteRestaurantObject: Object {
     @Persisted(primaryKey: true) var id = ""
     @Persisted var name = ""
     @Persisted var city = ""
@@ -9,7 +9,7 @@ nonisolated class FavoriteRestaurantObject: Object {
     @Persisted var imageURL = ""
     @Persisted var addedAt = Date()
 
-    override static func primaryKey() -> String? {
+    override public static func primaryKey() -> String? {
         "id"
     }
 }

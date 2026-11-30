@@ -47,4 +47,4 @@ Perampingan aplikasi utama, modul Common, gambar modul, CI, dan publikasi Core.
 
 ## Status pengerjaan
 
-Belum dikerjakan.
+Selesai. Kode Realm dan layar favorit ada di package Favorite, bukan di target aplikasi. Tes MejaKotaTests lulus. Di iPhone 16 yang baru dihapus, hati Melting Pot menambah baris, menekan lagi menghapus, dan baris favorit membuka detail.

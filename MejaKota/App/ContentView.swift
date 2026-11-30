@@ -1,4 +1,5 @@
 import Detail
+import Favorite
 import Home
 import SwiftUI
 
@@ -26,10 +27,9 @@ struct ContentView: View {
                 Label("Beranda", systemImage: "house")
             }
 
-            FavoriteView(
-                presenter: favoritePresenter,
-                makeDetailPresenter: makeDetailPresenter
-            )
+            FavoriteView(presenter: favoritePresenter) { id in
+                DetailView(presenter: makeDetailPresenter(id))
+            }
             .tabItem {
                 Label("Favorit", systemImage: "heart")
             }

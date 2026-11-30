@@ -2,7 +2,7 @@ import Combine
 import Core
 import Dispatch
 
-final class FavoritePresenter: ObservableObject {
+public final class FavoritePresenter: ObservableObject {
     @Published private(set) var state: ViewState<[Restaurant]> = .loading
 
     private let favoriteUseCase: FavoriteUseCase
@@ -10,7 +10,7 @@ final class FavoritePresenter: ObservableObject {
     private let loadFailureMessage = "Favorit gagal dimuat. Coba lagi."
     private let removeFailureMessage = "Favorit gagal dihapus. Coba lagi."
 
-    init(favoriteUseCase: FavoriteUseCase) {
+    public init(favoriteUseCase: FavoriteUseCase) {
         self.favoriteUseCase = favoriteUseCase
     }
 

@@ -15,6 +15,8 @@
 		000000000000000000000326 /* Home in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000318 /* Home */; };
 		000000000000000000000327 /* Detail in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000319 /* Detail */; };
 		000000000000000000000328 /* Detail in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000320 /* Detail */; };
+		000000000000000000000333 /* Favorite in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000331 /* Favorite */; };
+		000000000000000000000334 /* Favorite in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000332 /* Favorite */; };
 		13BBC3C630BD3A4A00B1B61C /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000315 /* Core */; };
 		13BBC3C730BD3A4A00B1B61C /* Core in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000316 /* Core */; };
 /* End PBXBuildFile section */
@@ -51,6 +53,7 @@
 		000000000000000130000000 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				000000000000000000000333 /* Favorite in Frameworks */,
 				000000000000000000000327 /* Detail in Frameworks */,
 				000000000000000000000325 /* Home in Frameworks */,
 				13BBC3C630BD3A4A00B1B61C /* Core in Frameworks */,
@@ -62,6 +65,7 @@
 		000000000000000230000000 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			files = (
+				000000000000000000000334 /* Favorite in Frameworks */,
 				000000000000000000000328 /* Detail in Frameworks */,
 				000000000000000000000326 /* Home in Frameworks */,
 				13BBC3C730BD3A4A00B1B61C /* Core in Frameworks */,
@@ -114,6 +118,7 @@
 				000000000000000000000315 /* Core */,
 				000000000000000000000317 /* Home */,
 				000000000000000000000319 /* Detail */,
+				000000000000000000000331 /* Favorite */,
 			);
 			productName = MejaKota;
 			productReference = 000000000000000000000120 /* MejaKota.app */;
@@ -141,6 +146,7 @@
 				000000000000000000000316 /* Core */,
 				000000000000000000000318 /* Home */,
 				000000000000000000000320 /* Detail */,
+				000000000000000000000332 /* Favorite */,
 			);
 			productName = MejaKotaTests;
 			productReference = 000000000000000000000121 /* MejaKotaTests.xctest */;
@@ -181,6 +187,7 @@
 				000000000000000000000304 /* XCLocalSwiftPackageReference "Packages/Core" */,
 				000000000000000000000305 /* XCLocalSwiftPackageReference "Packages/Home" */,
 				000000000000000000000306 /* XCLocalSwiftPackageReference "Packages/Detail" */,
+				000000000000000000000307 /* XCLocalSwiftPackageReference "Packages/Favorite" */,
 			);
 			preferredProjectObjectVersion = 90;
 			productRefGroup = 000000000000000000000020 /* Products */;
@@ -385,12 +392,16 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Meja Kota";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -420,12 +431,16 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Meja Kota";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				INFOPLIST_KEY_UIStatusBarStyle = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
 				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -538,6 +553,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Detail;
 		};
+		000000000000000000000307 /* XCLocalSwiftPackageReference "Packages/Favorite" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Favorite;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -617,6 +636,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 000000000000000000000306 /* XCLocalSwiftPackageReference "Packages/Detail" */;
 			productName = Detail;
+		};
+		000000000000000000000331 /* Favorite */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000307 /* XCLocalSwiftPackageReference "Packages/Favorite" */;
+			productName = Favorite;
+		};
+		000000000000000000000332 /* Favorite */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000307 /* XCLocalSwiftPackageReference "Packages/Favorite" */;
+			productName = Favorite;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

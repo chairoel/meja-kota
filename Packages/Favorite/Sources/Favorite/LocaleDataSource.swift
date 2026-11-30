@@ -1,18 +1,17 @@
 import Combine
 import Dispatch
-import Realm
 import RealmSwift
 
-nonisolated final class LocaleDataSource: LocaleDataSourceProtocol {
+public final class LocaleDataSource: LocaleDataSourceProtocol {
     private let configuration: Realm.Configuration
     private let realmQueue = DispatchQueue(label: "com.chairulamri.MejaKota.realm")
     private var realm: Realm?
 
-    init(configuration: Realm.Configuration) {
+    public init(configuration: Realm.Configuration) {
         self.configuration = configuration
     }
 
-    func getFavorites() -> AnyPublisher<[FavoriteRestaurantRecord], Error> {
+    public func getFavorites() -> AnyPublisher<[FavoriteRestaurantRecord], Error> {
         perform { realm in
             let objects = realm.objects(FavoriteRestaurantObject.self)
                 .sorted(byKeyPath: "addedAt", ascending: false)
@@ -29,13 +28,13 @@ nonisolated final class LocaleDataSource: LocaleDataSourceProtocol {
         }
     }
 
-    func isFavorite(id: String) -> AnyPublisher<Bool, Error> {
+    public func isFavorite(id: String) -> AnyPublisher<Bool, Error> {
         perform { realm in
             realm.object(ofType: FavoriteRestaurantObject.self, forPrimaryKey: id) != nil
         }
     }
 
-    func addFavorite(_ record: FavoriteRestaurantRecord) -> AnyPublisher<Void, Error> {
+    public func addFavorite(_ record: FavoriteRestaurantRecord) -> AnyPublisher<Void, Error> {
         perform { realm in
             let object = FavoriteRestaurantObject()
             object.id = record.id
@@ -50,7 +49,7 @@ nonisolated final class LocaleDataSource: LocaleDataSourceProtocol {
         }
     }
 
-    func removeFavorite(id: String) -> AnyPublisher<Void, Error> {
+    public func removeFavorite(id: String) -> AnyPublisher<Void, Error> {
         perform { realm in
             try realm.write {
                 guard let object = realm.object(

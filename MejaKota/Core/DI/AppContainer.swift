@@ -1,5 +1,6 @@
 import Core
 import Detail
+import Favorite
 import Home
 import RealmSwift
 import Swinject

@@ -1,7 +1,7 @@
 import Combine
 import Core
 
-protocol RestaurantRepositoryProtocol {
+public protocol FavoriteUseCase {
     func getFavorites() -> AnyPublisher<[Restaurant], Error>
     func isFavorite(id: String) -> AnyPublisher<Bool, Error>
     func addFavorite(_ restaurant: Restaurant) -> AnyPublisher<Void, Error>

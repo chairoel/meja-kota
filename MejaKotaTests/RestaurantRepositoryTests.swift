@@ -1,9 +1,9 @@
 import Combine
 import Core
 import Detail
+import Favorite
 import Home
 import XCTest
-@testable import MejaKota
 
 final class RestaurantRepositoryTests: XCTestCase {
     func testGetRestaurantsMapsTheListResponse() {
@@ -172,7 +172,7 @@ private final class FakeDetailRemoteDataSource: DetailRemoteDataSourceProtocol {
     }
 }
 
-private final class FakeLocaleDataSource: LocaleDataSourceProtocol {
+private nonisolated final class FakeLocaleDataSource: LocaleDataSourceProtocol {
     private var records: [FavoriteRestaurantRecord] = []
 
     func getFavorites() -> AnyPublisher<[FavoriteRestaurantRecord], Error> {

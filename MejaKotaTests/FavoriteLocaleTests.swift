@@ -1,9 +1,9 @@
 import Combine
 import Core
+import Favorite
 import Foundation
 import RealmSwift
 import XCTest
-@testable import MejaKota
 
 final class FavoriteLocaleTests: XCTestCase {
     private var repository: RestaurantRepository!

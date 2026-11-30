@@ -1,25 +1,24 @@
 import Core
-import Detail
 import SwiftUI
 
-struct FavoriteView: View {
+public struct FavoriteView<Destination: View>: View {
     @ObservedObject private var presenter: FavoritePresenter
-    private let makeDetailPresenter: (String) -> DetailPresenter
+    private let makeDestination: (String) -> Destination
 
-    init(
+    public init(
         presenter: FavoritePresenter,
-        makeDetailPresenter: @escaping (String) -> DetailPresenter
+        makeDestination: @escaping (String) -> Destination
     ) {
         self.presenter = presenter
-        self.makeDetailPresenter = makeDetailPresenter
+        self.makeDestination = makeDestination
     }
 
-    var body: some View {
+    public var body: some View {
         NavigationStack {
             content
                 .navigationTitle("Favorit")
                 .navigationDestination(for: String.self) { id in
-                    DetailView(presenter: makeDetailPresenter(id))
+                    makeDestination(id)
                         .onDisappear {
                             presenter.load()
                         }

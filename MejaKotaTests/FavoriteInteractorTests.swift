@@ -1,7 +1,7 @@
 import Combine
 import Core
+import Favorite
 import XCTest
-@testable import MejaKota
 
 final class FavoriteInteractorTests: XCTestCase {
     func testAddThenReadThenRemove() {
