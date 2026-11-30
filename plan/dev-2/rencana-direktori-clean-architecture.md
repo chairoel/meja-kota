@@ -1,6 +1,6 @@
 # Rencana direktori Clean Architecture
 
-Status: Home selesai. Detail, Favorite, dan pemindahan `AppContainer` belum dikerjakan. Berkas ini belum masuk tabel fase di [README.md](README.md). Kerjakan sebelum [fase-11.md](fase-11.md). Satu modul per giliran, lalu berhenti.
+Status: Home dan Detail selesai. Favorite dan pemindahan `AppContainer` belum dikerjakan. Berkas ini belum masuk tabel fase di [README.md](README.md). Kerjakan sebelum [fase-11.md](fase-11.md). Satu modul per giliran, lalu berhenti.
 
 ## Tujuan
 
@@ -216,4 +216,6 @@ Home, Detail, dan Favorite masing-masing punya `Domain`, `Data`, dan `Presentati
 
 Home selesai. Dua puluh berkas pindah ke `Domain`, `Data`, dan `Presentation`. Isi berkas dan `Package.swift` tidak berubah. `MejaKotaTests` lulus di simulator iPhone 16 (iOS 18.3.1).
 
-Detail belum dikerjakan.
+Detail selesai. Dua puluh satu berkas pindah ke `Domain`, `Data`, dan `Presentation`. `RestaurantDetailItem` dan `RestaurantDetailReview` ada di `Data/Entity`. Response tetap di `Data/Remote/Response`. Isi berkas dan `Package.swift` tidak berubah. `MejaKotaTests` lulus di simulator iPhone 16 (iOS 18.3.1).
+
+Favorite belum dikerjakan.
