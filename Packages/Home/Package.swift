@@ -1,0 +1,32 @@
+// swift-tools-version: 6.0
+
+import PackageDescription
+
+let package = Package(
+    name: "Home",
+    platforms: [
+        .iOS(.v18)
+    ],
+    products: [
+        .library(
+            name: "Home",
+            targets: ["Home"]
+        )
+    ],
+    dependencies: [
+        .package(path: "../Core"),
+        .package(url: "https://github.com/Alamofire/Alamofire", from: "5.12.2")
+    ],
+    targets: [
+        .target(
+            name: "Home",
+            dependencies: [
+                "Core",
+                "Alamofire"
+            ],
+            swiftSettings: [
+                .swiftLanguageMode(.v5)
+            ]
+        )
+    ]
+)

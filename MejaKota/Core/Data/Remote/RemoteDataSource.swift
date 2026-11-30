@@ -23,14 +23,6 @@ nonisolated final class RemoteDataSource: RemoteDataSourceProtocol {
         self.session = session
     }
 
-    func getRestaurants() -> AnyPublisher<RestaurantsResponse, Error> {
-        request("/list")
-    }
-
-    func searchRestaurants(query: String) -> AnyPublisher<RestaurantSearchResponse, Error> {
-        request("/search", parameters: ["q": query])
-    }
-
     func getRestaurant(id: String) -> AnyPublisher<RestaurantDetailResponse, Error> {
         request("/detail/\(id)")
     }

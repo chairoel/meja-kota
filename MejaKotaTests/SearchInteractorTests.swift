@@ -1,10 +1,10 @@
 import Combine
+import Home
 import XCTest
-@testable import MejaKota
 
 final class SearchInteractorTests: XCTestCase {
     func testSearchTrimsWhitespaceBeforeCallingRepository() {
-        let repository = FakeRestaurantRepository()
+        let repository = FakeHomeRepository()
         repository.searchResult = .success([])
         let interactor = SearchInteractor(repository: repository)
 
@@ -19,7 +19,7 @@ final class SearchInteractorTests: XCTestCase {
     }
 
     func testSearchWithEmptyQueryReturnsEmptyWithoutCallingRepository() {
-        let repository = FakeRestaurantRepository()
+        let repository = FakeHomeRepository()
         let interactor = SearchInteractor(repository: repository)
 
         let result = waitFor(interactor.search(query: ""))

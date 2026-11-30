@@ -46,4 +46,4 @@ Modul Detail, Favorite, dan Common. CI. Publikasi Core.
 
 ## Status pengerjaan
 
-Belum dikerjakan.
+Selesai. Daftar dan pencarian ada di package Home, bukan di target aplikasi. Di iPhone 16 daftar dari API tetap tampil. Kata kafe menampilkan Kafe Kita, Kafein, Kafe Cemara, dan Manis Asam Kafe. Kata kosong mengembalikan daftar awal. Kata yang tidak cocok menampilkan keadaan kosong. Tes MejaKotaTests lulus.

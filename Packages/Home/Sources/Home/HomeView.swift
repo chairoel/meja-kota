@@ -1,20 +1,20 @@
 import Core
 import SwiftUI
 
-struct HomeView: View {
+public struct HomeView<Destination: View>: View {
     @ObservedObject private var presenter: HomePresenter
     @State private var query = ""
-    private let makeDetailPresenter: (String) -> DetailPresenter
+    private let makeDestination: (String) -> Destination
 
-    init(
+    public init(
         presenter: HomePresenter,
-        makeDetailPresenter: @escaping (String) -> DetailPresenter
+        makeDestination: @escaping (String) -> Destination
     ) {
         self.presenter = presenter
-        self.makeDetailPresenter = makeDetailPresenter
+        self.makeDestination = makeDestination
     }
 
-    var body: some View {
+    public var body: some View {
         NavigationStack {
             content
                 .navigationTitle("Meja Kota")
@@ -23,7 +23,7 @@ struct HomeView: View {
                     presenter.updateQuery(newValue)
                 }
                 .navigationDestination(for: String.self) { id in
-                    DetailView(presenter: makeDetailPresenter(id))
+                    makeDestination(id)
                 }
         }
         .task {

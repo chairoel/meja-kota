@@ -1,3 +1,4 @@
+import Home
 import SwiftUI
 
 struct ContentView: View {
@@ -17,10 +18,9 @@ struct ContentView: View {
 
     var body: some View {
         TabView {
-            HomeView(
-                presenter: homePresenter,
-                makeDetailPresenter: makeDetailPresenter
-            )
+            HomeView(presenter: homePresenter) { id in
+                DetailView(presenter: makeDetailPresenter(id))
+            }
             .tabItem {
                 Label("Beranda", systemImage: "house")
             }

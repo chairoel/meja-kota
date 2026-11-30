@@ -5,18 +5,6 @@ enum RestaurantMapper {
     private static let mediumImageHost = "https://restaurant-api.dicoding.dev/images/medium/"
     private static let largeImageHost = "https://restaurant-api.dicoding.dev/images/large/"
 
-    static func mapResponsesToDomains(_ responses: [RestaurantResponse]) -> [Restaurant] {
-        responses.map { response in
-            Restaurant(
-                id: response.id,
-                name: displayName(response.name),
-                city: response.city,
-                rating: response.rating,
-                imageURL: imageURL(pictureId: response.pictureId, host: mediumImageHost)
-            )
-        }
-    }
-
     static func mapDetailResponseToDomain(_ response: RestaurantDetailItemResponse) -> RestaurantDetail {
         let reviews = response.customerReviews ?? []
         return RestaurantDetail(

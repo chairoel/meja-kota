@@ -2,7 +2,7 @@ import Combine
 import Core
 import Dispatch
 
-final class HomePresenter: ObservableObject {
+public final class HomePresenter: ObservableObject {
     @Published private(set) var state: ViewState<[Restaurant]> = .loading
     @Published private(set) var showsNoSearchMatch = false
 
@@ -14,7 +14,7 @@ final class HomePresenter: ObservableObject {
     private var latestQuery = ""
     private let loadFailureMessage = "Restoran gagal dimuat. Periksa koneksi, lalu coba lagi."
 
-    init(homeUseCase: HomeUseCase, searchUseCase: SearchUseCase) {
+    public init(homeUseCase: HomeUseCase, searchUseCase: SearchUseCase) {
         self.homeUseCase = homeUseCase
         self.searchUseCase = searchUseCase
         bindQuery()

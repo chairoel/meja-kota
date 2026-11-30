@@ -1,7 +1,7 @@
 import Combine
 import Core
+import Home
 import XCTest
-@testable import MejaKota
 
 final class HomeInteractorTests: XCTestCase {
     func testGetRestaurantsEmitsBothRestaurants() {
@@ -9,7 +9,7 @@ final class HomeInteractorTests: XCTestCase {
             Restaurant(id: "1", name: "Melting Pot", city: "Medan", rating: 4.2, imageURL: nil),
             Restaurant(id: "2", name: "Kafe Kita", city: "Gorontalo", rating: 5, imageURL: nil)
         ]
-        let repository = FakeRestaurantRepository()
+        let repository = FakeHomeRepository()
         repository.restaurantsResult = .success(expected)
         let interactor = HomeInteractor(repository: repository)
 
@@ -23,7 +23,7 @@ final class HomeInteractorTests: XCTestCase {
     }
 
     func testGetRestaurantsForwardsFailure() {
-        let repository = FakeRestaurantRepository()
+        let repository = FakeHomeRepository()
         repository.restaurantsResult = .failure(FakeRestaurantError.loadFailed)
         let interactor = HomeInteractor(repository: repository)
 

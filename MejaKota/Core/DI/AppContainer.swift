@@ -1,3 +1,4 @@
+import Home
 import RealmSwift
 import Swinject
 
@@ -9,6 +10,16 @@ final class AppContainer {
     private init() {
         container.register(RemoteDataSourceProtocol.self) { _ in
             RemoteDataSource()
+        }
+
+        container.register(HomeRemoteDataSourceProtocol.self) { _ in
+            HomeRemoteDataSource()
+        }
+
+        container.register(HomeRepositoryProtocol.self) { resolver in
+            HomeRepository(
+                remoteDataSource: required(resolver, HomeRemoteDataSourceProtocol.self)
+            )
         }
 
         container.register(Realm.Configuration.self) { _ in
@@ -33,13 +44,13 @@ final class AppContainer {
 
         container.register(HomeUseCase.self) { resolver in
             HomeInteractor(
-                repository: required(resolver, RestaurantRepositoryProtocol.self)
+                repository: required(resolver, HomeRepositoryProtocol.self)
             )
         }
 
         container.register(SearchUseCase.self) { resolver in
             SearchInteractor(
-                repository: required(resolver, RestaurantRepositoryProtocol.self)
+                repository: required(resolver, HomeRepositoryProtocol.self)
             )
         }
 

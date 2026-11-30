@@ -7,26 +7,12 @@ enum FakeRestaurantError: Error, Equatable {
 }
 
 final class FakeRestaurantRepository: RestaurantRepositoryProtocol {
-    var restaurantsResult: Result<[Restaurant], Error> = .success([])
-    var searchResult: Result<[Restaurant], Error> = .success([])
     var detailResult: Result<RestaurantDetail, Error> = .failure(FakeRestaurantError.loadFailed)
 
-    private(set) var searchCallCount = 0
-    private(set) var lastSearchQuery: String?
     private(set) var lastDetailID: String?
     private(set) var lastAddedFavorite: Restaurant?
     private(set) var lastRemovedFavoriteID: String?
     private(set) var storedFavorites: [Restaurant] = []
-
-    func getRestaurants() -> AnyPublisher<[Restaurant], Error> {
-        publisher(for: restaurantsResult)
-    }
-
-    func searchRestaurants(query: String) -> AnyPublisher<[Restaurant], Error> {
-        searchCallCount += 1
-        lastSearchQuery = query
-        return publisher(for: searchResult)
-    }
 
     func getRestaurant(id: String) -> AnyPublisher<RestaurantDetail, Error> {
         lastDetailID = id

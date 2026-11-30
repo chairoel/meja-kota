@@ -11,18 +11,6 @@ final class RestaurantRepository: RestaurantRepositoryProtocol {
         self.localeDataSource = localeDataSource
     }
 
-    func getRestaurants() -> AnyPublisher<[Restaurant], Error> {
-        remoteDataSource.getRestaurants()
-            .map { RestaurantMapper.mapResponsesToDomains($0.restaurants) }
-            .eraseToAnyPublisher()
-    }
-
-    func searchRestaurants(query: String) -> AnyPublisher<[Restaurant], Error> {
-        remoteDataSource.searchRestaurants(query: query)
-            .map { RestaurantMapper.mapResponsesToDomains($0.restaurants) }
-            .eraseToAnyPublisher()
-    }
-
     func getRestaurant(id: String) -> AnyPublisher<RestaurantDetail, Error> {
         remoteDataSource.getRestaurant(id: id)
             .map { RestaurantMapper.mapDetailResponseToDomain($0.restaurant) }

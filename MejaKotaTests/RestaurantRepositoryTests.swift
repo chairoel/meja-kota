@@ -1,11 +1,12 @@
 import Combine
 import Core
+import Home
 import XCTest
 @testable import MejaKota
 
 final class RestaurantRepositoryTests: XCTestCase {
     func testGetRestaurantsMapsTheListResponse() {
-        let remote = FakeRemoteDataSource()
+        let remote = FakeHomeRemoteDataSource()
         remote.restaurantsResult = .success(
             RestaurantsResponse(
                 error: false,
@@ -20,10 +21,7 @@ final class RestaurantRepositoryTests: XCTestCase {
                 ]
             )
         )
-        let repository = RestaurantRepository(
-            remoteDataSource: remote,
-            localeDataSource: FakeLocaleDataSource()
-        )
+        let repository = HomeRepository(remoteDataSource: remote)
 
         let result = waitFor(repository.getRestaurants())
 
@@ -54,7 +52,7 @@ final class RestaurantRepositoryTests: XCTestCase {
             imageURL: URL(string: "https://restaurant-api.dicoding.dev/images/medium/14")
         )
         let repository = RestaurantRepository(
-            remoteDataSource: FakeRemoteDataSource(),
+            remoteDataSource: FakeDetailRemoteDataSource(),
             localeDataSource: FakeLocaleDataSource()
         )
 
@@ -73,7 +71,7 @@ final class RestaurantRepositoryTests: XCTestCase {
     }
 
     func testGetRestaurantKeepsLargeImageAndListImage() {
-        let remote = FakeRemoteDataSource()
+        let remote = FakeDetailRemoteDataSource()
         remote.detailResult = .success(
             RestaurantDetailResponse(
                 error: false,
@@ -133,11 +131,10 @@ private enum FakeRepositoryError: Error {
     case unused
 }
 
-private final class FakeRemoteDataSource: RemoteDataSourceProtocol {
+private final class FakeHomeRemoteDataSource: HomeRemoteDataSourceProtocol {
     var restaurantsResult: Result<RestaurantsResponse, Error> = .success(
         RestaurantsResponse(error: false, restaurants: [])
     )
-    var detailResult: Result<RestaurantDetailResponse, Error> = .failure(FakeRepositoryError.unused)
 
     func getRestaurants() -> AnyPublisher<RestaurantsResponse, Error> {
         publisher(for: restaurantsResult)
@@ -146,6 +143,21 @@ private final class FakeRemoteDataSource: RemoteDataSourceProtocol {
     func searchRestaurants(query: String) -> AnyPublisher<RestaurantSearchResponse, Error> {
         Fail(error: FakeRepositoryError.unused).eraseToAnyPublisher()
     }
+
+    private func publisher<T>(for result: Result<T, Error>) -> AnyPublisher<T, Error> {
+        switch result {
+        case .success(let value):
+            return Just(value)
+                .setFailureType(to: Error.self)
+                .eraseToAnyPublisher()
+        case .failure(let error):
+            return Fail(error: error).eraseToAnyPublisher()
+        }
+    }
+}
+
+private final class FakeDetailRemoteDataSource: RemoteDataSourceProtocol {
+    var detailResult: Result<RestaurantDetailResponse, Error> = .failure(FakeRepositoryError.unused)
 
     func getRestaurant(id: String) -> AnyPublisher<RestaurantDetailResponse, Error> {
         publisher(for: detailResult)
