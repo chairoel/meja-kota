@@ -2,6 +2,12 @@
 
 Tujuan: satu gambar lo-fi yang menunjukkan hubungan modul dengan aplikasi utama.
 
+## Baca dulu
+
+[materi-modularization.md](../materi-modularization.md), bagian Dua pendekatan dan Yang dibawa dari rangkuman.
+
+Gambar ini memenuhi saran "gambar hubungan antara modul dan aplikasi utama". Bentuknya kotak dan panah, seperti diagram pendekatan modul di catatan itu, bukan tangkapan layar aplikasi.
+
 Gambar ini tambahan untuk saran penilaian. Lima PNG layar submission awal tetap ada dan tidak diganti, karena tidak ada fitur layar baru.
 
 ## Berkas

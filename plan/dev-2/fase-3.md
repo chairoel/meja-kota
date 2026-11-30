@@ -2,6 +2,12 @@
 
 Tujuan: layar detail pindah ke package Detail tanpa mengimpor modul lain.
 
+## Baca dulu
+
+[materi-modularization.md](../materi-modularization.md), bagian Navigasi: Cart dan Product.
+
+Catatan itu menaruh perpindahan layar di aplikasi utama lewat closure, supaya dua modul fitur tidak saling mengimpor. Detail Meja Kota mengikuti aturan yang sama terhadap Favorite. Mapper detail menaati `Mapper` di Core. Hapus `.h` dan `.docc` bawaan package.
+
 ## Package
 
 Buat `Packages/Detail`. Produknya bernama `Detail`. Dependency: Core lewat path `../Core`, dan Alamofire dengan versi yang sama dengan aplikasi.

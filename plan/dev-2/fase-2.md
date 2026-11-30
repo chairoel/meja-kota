@@ -2,6 +2,14 @@
 
 Tujuan: daftar dan pencarian pindah ke package Home. Beranda tetap satu layar.
 
+## Baca dulu
+
+[materi-modularization.md](../materi-modularization.md), bagian Siapa yang boleh memanggil siapa dan Package Category.
+
+Yang dipakai dari catatan itu adalah cara memindahkan response, locale atau remote, mapper, dan repository ke modul fitur. Nama kelas The Meals dan endpoint meal tidak disalin. Mapper daftar dan pencarian menaati `Mapper` di Core.
+
+Home tidak mengimpor Detail atau Favorite. Hapus `.h` dan `.docc` bawaan package.
+
 ## Package
 
 Buat `Packages/Home`. Produknya bernama `Home`. Dependency: Core lewat path `../Core`, dan Alamofire dengan versi yang sama dengan yang sudah ter-resolve di aplikasi.

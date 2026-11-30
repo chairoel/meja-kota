@@ -2,6 +2,12 @@
 
 Tujuan: target `MejaKota` tinggal menjadi composition root dan layar About.
 
+## Baca dulu
+
+[materi-modularization.md](../materi-modularization.md), bagian Aplikasi utama pada studi kasus The Meals, dan Embed pada latihan gambar.
+
+Aplikasi utama yang merakit modul dan mengatur routing. Bila Xcode menampilkan pilihan embed untuk product package, product yang dipakai langsung oleh aplikasi utama memakai Embed & Sign. Product yang hanya dipakai package lain memakai Do Not Embed bila product itu sudah ikut aplikasi utama. Ini mencegah kesalahan code signing saat arsip.
+
 ## Yang tinggal di aplikasi
 
 - `MejaKotaApp` dan `ContentView` untuk tab

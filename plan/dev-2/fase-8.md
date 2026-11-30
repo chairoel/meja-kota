@@ -2,6 +2,16 @@
 
 Tujuan: commit yang didorong ke GitHub membangun aplikasi di GitHub Actions, dan proses terakhir berstatus lulus.
 
+## Baca dulu
+
+[materi-ci.md](../materi-ci.md), bagian Alur, Scheme harus ikut terunggah, Menjalankan build, dan Badge di README.
+
+Alur yang dipakai dari catatan itu: kode ada di Git, scheme di-share, lalu mesin CI mengompilasi. Codemagic dan `codemagic.yaml` tidak dipasang. Tahap yang sama dijalankan GitHub Actions karena tautannya publik.
+
+Tiga penyebab gagal di catatan itu tetap dicek: simulator yang diminta tidak ada di image, nama project atau scheme tidak sama, dan `xcshareddata` tidak ada di GitHub. Jangan menyalin destination `iPhone 12 Pro Max` dengan iOS 16.1.
+
+Tambahkan badge status workflow di README repository. Badge tidak menggantikan tautan run di kolom Catatan. Token GitHub tidak ditulis di berkas workflow.
+
 ## Sebelum workflow
 
 1. Bila proyek belum punya remote GitHub, berhenti dan minta URL repository kepada pengguna. Jangan membuat repository baru tanpa diminta.

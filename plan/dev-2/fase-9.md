@@ -2,6 +2,12 @@
 
 Tujuan: workflow yang sudah lulus juga menjalankan tes dan pemeriksaan gaya kode.
 
+## Baca dulu
+
+[materi-ci.md](../materi-ci.md), bagian Alur, pada langkah testing. [materi-tdd.md](../materi-tdd.md), bagian Red, green, refactor dan Yang dibawa dari rangkuman.
+
+Tes `MejaKotaTests` yang sudah ada adalah tes business logic. Tes yang gagal setelah pemindahan modul diperbaiki di kode produksi. Jangan menghapus tes agar CI hijau, dan jangan menulis tes yang selalu lulus. Perilaku baru, bila ada, mengikuti red, green, lalu refactor. Latihan segitiga tidak dibuat di proyek ini.
+
 ## Tambahan pada workflow fase 8
 
 - Jalankan `MejaKotaTests` pada simulator yang sama dengan build.

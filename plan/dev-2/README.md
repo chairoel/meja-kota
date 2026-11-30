@@ -1,6 +1,12 @@
 # Rencana submission akhir per fase
 
-Langkah kerja untuk [submission-akhir.md](../submission-akhir.md). Keputusan produk submission awal tetap di [keputusan.md](../keputusan.md). Syarat submission awal tetap di [kriteria.md](../kriteria.md). Kontrak data ada di [api-restaurant.md](../api-restaurant.md).
+Langkah kerja untuk [submission-akhir.md](../submission-akhir.md). Tiap fase juga memakai catatan materi kelas:
+
+- [materi-modularization.md](../materi-modularization.md)
+- [materi-ci.md](../materi-ci.md)
+- [materi-tdd.md](../materi-tdd.md)
+
+Keputusan produk submission awal tetap di [keputusan.md](../keputusan.md). Syarat submission awal tetap di [kriteria.md](../kriteria.md). Kontrak data ada di [api-restaurant.md](../api-restaurant.md).
 
 Satu berkas, satu fase. Kerjakan berkas yang paling awal yang belum selesai, lalu berhenti. Fase submission awal di [dev/](../dev/README.md) sudah selesai dan tidak diulang.
 
@@ -30,14 +36,34 @@ Satu berkas, satu fase. Kerjakan berkas yang paling awal yang belum selesai, lal
 - Modul yang dipublikasikan adalah Core. Home, Detail, Favorite, dan Common tetap lokal.
 - Alat CI untuk rangkaian ini adalah GitHub Actions, karena tautan dan badge-nya bisa dibuka reviewer tanpa akun Codemagic.
 - Tidak ada fitur layar baru. Lima PNG lo-fi submission awal tetap berlaku. Gambar hubungan modul ditambah sebagai berkas terpisah.
+- Latihan CocoaPods, Carthage, dan Codemagic di catatan materi dibaca sebagai pembanding. Rangkaian ini tidak memasang ketiganya.
+- Saat membuat package, hapus berkas `.h` dan `.docc` bawaan. Tipe yang dipakai modul lain atau aplikasi utama `public`.
+- Jangan menyalin sumber TheMealsApp atau Triangle App ke dalam Meja Kota.
+
+## Materi yang dipakai tiap fase
+
+| Fase | Bacaan |
+|---|---|
+| 1 | `materi-modularization.md`: Clean Architecture di dalam modul, Package Core, dan rangkuman tentang `public` |
+| 2 | `materi-modularization.md`: Siapa yang boleh memanggil siapa, dan pola pindah data pada Package Category |
+| 3 | `materi-modularization.md`: Navigasi antar modul. Detail tidak mengimpor Favorite |
+| 4 | `materi-modularization.md`: Package Category untuk locale. Hapus aplikasi dari simulator karena kelas Realm pindah modul |
+| 5 | `materi-modularization.md`: Aplikasi utama pada studi kasus The Meals |
+| 6 | `materi-modularization.md`: Localization |
+| 7 | `materi-modularization.md`: Dua pendekatan, dan gambar hubungan modul di rangkuman |
+| 8 | `materi-ci.md`: Alur, scheme yang di-share, penyebab build gagal, dan badge. Alatnya GitHub Actions |
+| 9 | `materi-ci.md`: tes pada alur CI. `materi-tdd.md`: tes yang gagal tidak dihapus |
+| 10 | `materi-modularization.md`: Swift Package Manager. Bukan bagian CocoaPods atau Carthage |
+| 11 | `submission-akhir.md`: berkas yang dikirim dan kolom Catatan |
 
 ## Sebelum mulai satu fase
 
-1. Baca berkas fase itu sampai selesai.
-2. Baca ulang [submission-akhir.md](../submission-akhir.md) bila fase itu menyentuh syarat capstone.
-3. Baca ulang [keputusan.md](../keputusan.md) bila fase itu menyentuh injection, layer, atau data.
-4. Jalankan tes `MejaKotaTests` bila fase itu memindahkan use case atau repository.
-5. Jalankan di simulator iPhone 16 bila fase itu mengubah target atau package. Lihat [lingkungan.md](../lingkungan.md).
+1. Baca berkas fase itu sampai selesai, termasuk bagian Baca dulu.
+2. Baca ulang bagian materi yang disebut di tabel di atas.
+3. Baca ulang [submission-akhir.md](../submission-akhir.md) bila fase itu menyentuh syarat capstone.
+4. Baca ulang [keputusan.md](../keputusan.md) bila fase itu menyentuh injection, layer, atau data.
+5. Jalankan tes `MejaKotaTests` bila fase itu memindahkan use case atau repository.
+6. Jalankan di simulator iPhone 16 bila fase itu mengubah target atau package. Lihat [lingkungan.md](../lingkungan.md).
 
 ## Setelah satu fase
 

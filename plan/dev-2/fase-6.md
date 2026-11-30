@@ -2,6 +2,12 @@
 
 Tujuan: teks yang dipakai lebih dari satu modul dibaca dari bundle Common.
 
+## Baca dulu
+
+[materi-modularization.md](../materi-modularization.md), bagian Localization.
+
+String di dalam package tidak terbaca dari `Bundle.main`. Helper memakai bundle identifier Common, dan jatuh ke bundle pemanggil bila identifier tidak ketemu. Aplikasi utama ikut mengaktifkan bahasa Indonesia, karena framework mengikuti bahasa aplikasi utama. Key tidak boleh tampil mentah di layar. Hapus `.h` dan `.docc` bawaan package.
+
 ## Package
 
 Buat `Packages/Common`. Produknya bernama `Common`. Tidak bergantung pada Alamofire, Realm, atau Core.

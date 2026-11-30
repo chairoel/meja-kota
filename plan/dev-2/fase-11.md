@@ -2,6 +2,12 @@
 
 Tujuan: satu zip submission akhir. Kerjakan hanya bila pengguna meminta arsip.
 
+## Baca dulu
+
+[submission-akhir.md](../submission-akhir.md), bagian Berkas yang dikirim, Kolom Catatan, dan Cek terakhir sebelum arsip.
+
+[materi-ci.md](../materi-ci.md) hanya dipakai untuk menuliskan tautan run yang lulus. [materi-modularization.md](../materi-modularization.md) hanya dipakai untuk menuliskan tautan repository Core.
+
 Ikuti batas berkas di [submission-akhir.md](../submission-akhir.md).
 
 ## Isi

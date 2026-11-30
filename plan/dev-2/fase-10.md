@@ -2,6 +2,12 @@
 
 Tujuan: aplikasi dan modul lain mengambil Core dari repository GitHub, bukan dari folder lokal.
 
+## Baca dulu
+
+[materi-modularization.md](../materi-modularization.md), bagian Swift Package Manager.
+
+Yang dipakai dari catatan itu: package berisi `Package.swift`, LICENSE MIT, tag semantic `1.0.0`, dan aplikasi menambah dependency up to next major dari tag itu. Bagian CocoaPods dan Carthage tidak dikerjakan. Jangan mengunci dependency Core ke branch `master`. Setelah URL terpasang, salinan lokal Core dihapus, sama seperti catatan yang menyuruh menghapus modul lokal yang sudah dipublikasikan.
+
 ## Repository modul
 
 Minta URL repository publik yang akan menyimpan Core bila belum ada. Jangan menebak nama akun GitHub.

@@ -2,6 +2,12 @@
 
 Tujuan: daftar favorit dan penyimpanan Realm pindah ke package Favorite.
 
+## Baca dulu
+
+[materi-modularization.md](../materi-modularization.md), bagian Package Category untuk locale dan remote.
+
+Yang dipakai adalah pemisahan data sumber per fitur dan aturan `public` untuk tipe yang dibaca aplikasi. `fatalError()` pada method yang tidak dipakai, seperti di latihan kategori, tidak disalin. Method favorit yang sudah ada tetap mengembalikan publisher. Hapus `.h` dan `.docc` bawaan package.
+
 ## Package
 
 Buat `Packages/Favorite`. Produknya bernama `Favorite`. Dependency: Core lewat path `../Core`, dan RealmSwift dengan versi yang sama dengan aplikasi.

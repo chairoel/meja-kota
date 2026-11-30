@@ -2,6 +2,14 @@
 
 Tujuan: model domain dan protocol generik pindah ke package Core. Layar Meja Kota tidak berubah.
 
+## Baca dulu
+
+[materi-modularization.md](../materi-modularization.md), bagian Clean Architecture di dalam modul dan Package Core.
+
+Protocol di fase ini mengikuti bentuk di catatan itu: `UseCase`, `Repository`, `Interactor`, dan `Mapper`, dengan `Request` serta `Response`. `GetListPresenter` dari studi kasus The Meals tidak disalin. Presenter Meja Kota tetap di modul fitur pada fase berikutnya.
+
+Hapus `.h` dan `.docc` bawaan package. Core tidak mengimpor Alamofire, Realm, atau SwiftUI.
+
 Package ini lokal. Publikasi ke GitHub ada di fase 10.
 
 ## Package
@@ -28,6 +36,15 @@ public protocol Repository {
     associatedtype Response
 
     func execute(request: Request?) -> AnyPublisher<Response, Error>
+}
+
+public protocol Mapper {
+    associatedtype Response
+    associatedtype Entity
+    associatedtype Domain
+
+    func transformResponseToEntity(response: Response) -> Entity
+    func transformEntityToDomain(entity: Entity) -> Domain
 }
 
 public struct Interactor<Request, Response, R: Repository>: UseCase
