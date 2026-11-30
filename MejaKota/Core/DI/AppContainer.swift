@@ -1,3 +1,5 @@
+import Core
+import Detail
 import Home
 import RealmSwift
 import Swinject
@@ -8,19 +10,9 @@ final class AppContainer {
     let container = Container()
 
     private init() {
-        container.register(RemoteDataSourceProtocol.self) { _ in
-            RemoteDataSource()
-        }
-
-        container.register(HomeRemoteDataSourceProtocol.self) { _ in
-            HomeRemoteDataSource()
-        }
-
-        container.register(HomeRepositoryProtocol.self) { resolver in
-            HomeRepository(
-                remoteDataSource: required(resolver, HomeRemoteDataSourceProtocol.self)
-            )
-        }
+        registerHome()
+        registerDetail()
+        registerFavorites()
 
         container.register(Realm.Configuration.self) { _ in
             Realm.Configuration(
@@ -37,8 +29,19 @@ final class AppContainer {
 
         container.register(RestaurantRepositoryProtocol.self) { resolver in
             RestaurantRepository(
-                remoteDataSource: required(resolver, RemoteDataSourceProtocol.self),
                 localeDataSource: required(resolver, LocaleDataSourceProtocol.self)
+            )
+        }
+    }
+
+    private func registerHome() {
+        container.register(HomeRemoteDataSourceProtocol.self) { _ in
+            HomeRemoteDataSource()
+        }
+
+        container.register(HomeRepositoryProtocol.self) { resolver in
+            HomeRepository(
+                remoteDataSource: required(resolver, HomeRemoteDataSourceProtocol.self)
             )
         }
 
@@ -60,12 +63,22 @@ final class AppContainer {
                 searchUseCase: required(resolver, SearchUseCase.self)
             )
         }
+    }
 
-        registerFavorites()
+    private func registerDetail() {
+        container.register(DetailRemoteDataSourceProtocol.self) { _ in
+            DetailRemoteDataSource()
+        }
+
+        container.register(DetailRepositoryProtocol.self) { resolver in
+            DetailRepository(
+                remoteDataSource: required(resolver, DetailRemoteDataSourceProtocol.self)
+            )
+        }
 
         container.register(DetailUseCase.self) { resolver in
             DetailInteractor(
-                repository: required(resolver, RestaurantRepositoryProtocol.self)
+                repository: required(resolver, DetailRepositoryProtocol.self)
             )
         }
 
@@ -73,16 +86,24 @@ final class AppContainer {
             DetailPresenter(
                 restaurantID: restaurantID,
                 detailUseCase: required(resolver, DetailUseCase.self),
-                favoriteUseCase: required(resolver, FavoriteUseCase.self)
+                favoriteUseCase: required(resolver, RestaurantFavoriteUseCase.self)
             )
         }
     }
 
     private func registerFavorites() {
-        container.register(FavoriteUseCase.self) { resolver in
+        container.register(FavoriteInteractor.self) { resolver in
             FavoriteInteractor(
                 repository: required(resolver, RestaurantRepositoryProtocol.self)
             )
+        }
+
+        container.register(FavoriteUseCase.self) { resolver in
+            required(resolver, FavoriteInteractor.self)
+        }
+
+        container.register(RestaurantFavoriteUseCase.self) { resolver in
+            required(resolver, FavoriteInteractor.self)
         }
 
         container.register(FavoritePresenter.self) { resolver in

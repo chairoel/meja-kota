@@ -1,5 +1,6 @@
 import Combine
 import Core
+import Detail
 import Home
 import XCTest
 @testable import MejaKota
@@ -52,7 +53,6 @@ final class RestaurantRepositoryTests: XCTestCase {
             imageURL: URL(string: "https://restaurant-api.dicoding.dev/images/medium/14")
         )
         let repository = RestaurantRepository(
-            remoteDataSource: FakeDetailRemoteDataSource(),
             localeDataSource: FakeLocaleDataSource()
         )
 
@@ -89,10 +89,7 @@ final class RestaurantRepositoryTests: XCTestCase {
                 )
             )
         )
-        let repository = RestaurantRepository(
-            remoteDataSource: remote,
-            localeDataSource: FakeLocaleDataSource()
-        )
+        let repository = DetailRepository(remoteDataSource: remote)
 
         let result = waitFor(repository.getRestaurant(id: "rqdv5juczeskfw1e867"))
 
@@ -156,7 +153,7 @@ private final class FakeHomeRemoteDataSource: HomeRemoteDataSourceProtocol {
     }
 }
 
-private final class FakeDetailRemoteDataSource: RemoteDataSourceProtocol {
+private final class FakeDetailRemoteDataSource: DetailRemoteDataSourceProtocol {
     var detailResult: Result<RestaurantDetailResponse, Error> = .failure(FakeRepositoryError.unused)
 
     func getRestaurant(id: String) -> AnyPublisher<RestaurantDetailResponse, Error> {

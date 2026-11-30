@@ -1,4 +1,5 @@
 import Core
+import Detail
 import SwiftUI
 
 struct FavoriteView: View {

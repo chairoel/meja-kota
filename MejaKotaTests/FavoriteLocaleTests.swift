@@ -15,7 +15,6 @@ final class FavoriteLocaleTests: XCTestCase {
             objectTypes: [FavoriteRestaurantObject.self]
         )
         repository = RestaurantRepository(
-            remoteDataSource: RemoteDataSource(),
             localeDataSource: LocaleDataSource(configuration: configuration)
         )
     }

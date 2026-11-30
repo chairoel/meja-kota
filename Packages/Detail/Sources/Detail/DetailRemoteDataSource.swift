@@ -2,20 +2,11 @@ import Alamofire
 import Combine
 import Foundation
 
-nonisolated protocol APIEnvelope: Sendable {
-    var error: Bool { get }
-}
-
-nonisolated enum RemoteDataError: Error {
-    case invalidURL
-    case rejected
-}
-
-nonisolated final class RemoteDataSource: RemoteDataSourceProtocol {
+public final class DetailRemoteDataSource: DetailRemoteDataSourceProtocol {
     private let baseURL: String
     private let session: Session
 
-    init(
+    public init(
         baseURL: String = "https://restaurant-api.dicoding.dev",
         session: Session = .default
     ) {
@@ -23,26 +14,25 @@ nonisolated final class RemoteDataSource: RemoteDataSourceProtocol {
         self.session = session
     }
 
-    func getRestaurant(id: String) -> AnyPublisher<RestaurantDetailResponse, Error> {
+    public func getRestaurant(id: String) -> AnyPublisher<RestaurantDetailResponse, Error> {
         request("/detail/\(id)")
     }
 
     private func request<Response: Decodable & APIEnvelope & Sendable>(
-        _ path: String,
-        parameters: Parameters? = nil
+        _ path: String
     ) -> AnyPublisher<Response, Error> {
         let urlString = baseURL + path
         guard let url = URL(string: urlString) else {
-            return Fail(error: RemoteDataError.invalidURL).eraseToAnyPublisher()
+            return Fail(error: DetailRemoteDataError.invalidURL).eraseToAnyPublisher()
         }
 
-        return session.request(url, method: .get, parameters: parameters, encoding: URLEncoding.default)
+        return session.request(url, method: .get)
             .validate(statusCode: 200..<300)
             .publishDecodable(type: Response.self)
             .tryMap { response in
                 let decoded = try response.result.get()
                 if decoded.error {
-                    throw RemoteDataError.rejected
+                    throw DetailRemoteDataError.rejected
                 }
                 return decoded
             }

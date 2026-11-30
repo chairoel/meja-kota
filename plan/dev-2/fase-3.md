@@ -44,4 +44,4 @@ Modul Favorite dan Common. CI. Publikasi Core.
 
 ## Status pengerjaan
 
-Belum dikerjakan.
+Selesai. Layar detail ada di package Detail, bukan di target aplikasi. Dari daftar, Melting Pot terbuka dengan deskripsi, alamat, dan kategori. Hati menambah baris di Favorit, lalu menekan lagi mengosongkan daftar. Tes MejaKotaTests lulus.

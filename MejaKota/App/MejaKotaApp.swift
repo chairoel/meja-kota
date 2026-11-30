@@ -1,3 +1,4 @@
+import Detail
 import Home
 import Swinject
 import SwiftUI

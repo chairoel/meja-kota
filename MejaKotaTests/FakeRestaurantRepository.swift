@@ -7,17 +7,9 @@ enum FakeRestaurantError: Error, Equatable {
 }
 
 final class FakeRestaurantRepository: RestaurantRepositoryProtocol {
-    var detailResult: Result<RestaurantDetail, Error> = .failure(FakeRestaurantError.loadFailed)
-
-    private(set) var lastDetailID: String?
     private(set) var lastAddedFavorite: Restaurant?
     private(set) var lastRemovedFavoriteID: String?
     private(set) var storedFavorites: [Restaurant] = []
-
-    func getRestaurant(id: String) -> AnyPublisher<RestaurantDetail, Error> {
-        lastDetailID = id
-        return publisher(for: detailResult)
-    }
 
     func getFavorites() -> AnyPublisher<[Restaurant], Error> {
         Just(storedFavorites)
@@ -48,16 +40,5 @@ final class FakeRestaurantRepository: RestaurantRepositoryProtocol {
         return Just(())
             .setFailureType(to: Error.self)
             .eraseToAnyPublisher()
-    }
-
-    private func publisher<T>(for result: Result<T, Error>) -> AnyPublisher<T, Error> {
-        switch result {
-        case .success(let value):
-            return Just(value)
-                .setFailureType(to: Error.self)
-                .eraseToAnyPublisher()
-        case .failure(let error):
-            return Fail(error: error).eraseToAnyPublisher()
-        }
     }
 }

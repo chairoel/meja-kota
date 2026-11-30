@@ -1,5 +1,5 @@
 import Combine
 
-nonisolated protocol RemoteDataSourceProtocol: AnyObject {
+public protocol DetailRemoteDataSourceProtocol: AnyObject {
     func getRestaurant(id: String) -> AnyPublisher<RestaurantDetailResponse, Error>
 }

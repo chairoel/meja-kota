@@ -1,12 +1,12 @@
 import Combine
 import Core
+import Detail
 import XCTest
-@testable import MejaKota
 
 final class DetailInteractorTests: XCTestCase {
     func testGetRestaurantRequestsTheGivenID() {
         let restaurantID = "rqdv5juczeskfw1e867"
-        let repository = FakeRestaurantRepository()
+        let repository = FakeDetailRepository()
         repository.detailResult = .success(
             RestaurantDetail(
                 id: restaurantID,

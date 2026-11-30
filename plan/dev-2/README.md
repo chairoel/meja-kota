@@ -82,7 +82,7 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 |---|---|
 | 1 | Selesai. Package Core lokal terpasang, daftar API tetap tampil, tes domain lulus. |
 | 2 | Selesai. Daftar dan pencarian pindah ke modul Home. Kata kafe mengganti daftar, kata kosong mengembalikan daftar, tes lulus. |
-| 3 | Belum dikerjakan. |
+| 3 | Selesai. Detail pindah ke modul Detail. Melting Pot terbuka dari id, hati menambah dan menghapus favorit, tes lulus. |
 | 4 | Belum dikerjakan. |
 | 5 | Belum dikerjakan. |
 | 6 | Belum dikerjakan. |

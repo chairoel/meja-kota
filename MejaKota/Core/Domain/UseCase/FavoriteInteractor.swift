@@ -8,7 +8,7 @@ protocol FavoriteUseCase {
     func removeFavorite(id: String) -> AnyPublisher<Void, Error>
 }
 
-final class FavoriteInteractor: FavoriteUseCase, UseCase {
+final class FavoriteInteractor: FavoriteUseCase, RestaurantFavoriteUseCase, UseCase {
     typealias Request = Void
     typealias Response = [Restaurant]
 

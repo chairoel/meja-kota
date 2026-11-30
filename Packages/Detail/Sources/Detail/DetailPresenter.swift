@@ -2,23 +2,23 @@ import Combine
 import Core
 import Dispatch
 
-final class DetailPresenter: ObservableObject {
+public final class DetailPresenter: ObservableObject {
     @Published private(set) var state: ViewState<RestaurantDetail> = .loading
     @Published private(set) var isFavorite = false
 
     private let restaurantID: String
     private let detailUseCase: DetailUseCase
-    private let favoriteUseCase: FavoriteUseCase
+    private let favoriteUseCase: RestaurantFavoriteUseCase
     private var loadCancellables = Set<AnyCancellable>()
     private var favoriteCancellables = Set<AnyCancellable>()
     private var favoriteUpdateCancellables = Set<AnyCancellable>()
     private var isUpdatingFavorite = false
     private let loadFailureMessage = "Detail restoran gagal dimuat. Periksa koneksi, lalu coba lagi."
 
-    init(
+    public init(
         restaurantID: String,
         detailUseCase: DetailUseCase,
-        favoriteUseCase: FavoriteUseCase
+        favoriteUseCase: RestaurantFavoriteUseCase
     ) {
         self.restaurantID = restaurantID
         self.detailUseCase = detailUseCase

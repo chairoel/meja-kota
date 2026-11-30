@@ -1,14 +1,14 @@
 import Core
 import SwiftUI
 
-struct DetailView: View {
+public struct DetailView: View {
     @StateObject private var presenter: DetailPresenter
 
-    init(presenter: DetailPresenter) {
+    public init(presenter: DetailPresenter) {
         _presenter = StateObject(wrappedValue: presenter)
     }
 
-    var body: some View {
+    public var body: some View {
         content
             .navigationTitle(navigationTitle)
             .navigationBarTitleDisplayMode(.inline)

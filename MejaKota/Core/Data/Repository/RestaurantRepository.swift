@@ -3,18 +3,10 @@ import Core
 import Foundation
 
 final class RestaurantRepository: RestaurantRepositoryProtocol {
-    private let remoteDataSource: RemoteDataSourceProtocol
     private let localeDataSource: LocaleDataSourceProtocol
 
-    init(remoteDataSource: RemoteDataSourceProtocol, localeDataSource: LocaleDataSourceProtocol) {
-        self.remoteDataSource = remoteDataSource
+    init(localeDataSource: LocaleDataSourceProtocol) {
         self.localeDataSource = localeDataSource
-    }
-
-    func getRestaurant(id: String) -> AnyPublisher<RestaurantDetail, Error> {
-        remoteDataSource.getRestaurant(id: id)
-            .map { RestaurantMapper.mapDetailResponseToDomain($0.restaurant) }
-            .eraseToAnyPublisher()
     }
 
     func getFavorites() -> AnyPublisher<[Restaurant], Error> {
