@@ -1,8 +1,8 @@
 # Progress submission akhir Meja Kota
 
-Dibuat 30 November 2026. Baca berkas ini sebelum menelusuri proyek. Jangan mengulang submission awal di `plan/dev/` dan jangan mengulang fase 1–6 di `plan/dev-2/`.
+Dibuat 30 November 2026. Baca berkas ini sebelum menelusuri proyek. Jangan mengulang submission awal di `plan/dev/` dan jangan mengulang fase 1–7 di `plan/dev-2/`.
 
-Lanjut dari **fase 7** di [fase-7.md](fase-7.md). Kerjakan satu fase, lalu berhenti. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
+Lanjut dari **fase 8** di [fase-8.md](fase-8.md). Kerjakan satu fase, lalu berhenti. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
 
 Commit lokal terakhir yang memuat fase 4: `f2d2440` — `feat: pindahkan favorit dan Realm ke package Favorite lokal`, branch `main`.
 
@@ -18,8 +18,9 @@ Commit lokal terakhir yang memuat fase 4: `f2d2440` — `feat: pindahkan favorit
 | 4 | Favorit dan Realm ada di `Packages/Favorite`. Tes `MejaKotaTests` lulus. Di iPhone 16 yang aplikasinya baru dihapus, hati Melting Pot menambah baris, menekan lagi menghapus, dan baris favorit membuka detail. |
 | 5 | Aplikasi utama hanya merakit. Yang tinggal: `MejaKotaApp`, `ContentView`, `AboutView`, `AppContainer`, dan aset. Sisa `ViewState` serta `StatusContent` di target aplikasi dihapus. Alamofire tidak lagi menjadi produk langsung target aplikasi. |
 | 6 | Package `Packages/Common`. Tabel `en` dan `id`. Helper `localized(identifier:)` membaca bundle Common, lalu bundle pemanggil bila identifier tidak ketemu. Kalimat memuat, gagal, coba lagi, kota kosong, dan peringkat kosong dipakai Home, Detail, dan Favorite. |
+| 7 | Gambar hubungan modul ada di `Wireframe/modul.png`. Kotak dan panah mengikuti dependency package. Lima PNG layar submission awal tidak diganti. |
 
-Fase 7–11 belum dikerjakan.
+Fase 8–11 belum dikerjakan.
 
 ## Bentuk sekarang
 
@@ -134,6 +135,6 @@ Tes favorit mengimpor modul `Favorite`, bukan `@testable import MejaKota`. Targe
 
 ## Fase berikutnya
 
-Fase 7 membuat gambar hubungan modul di `Wireframe/modul.png`. Lima PNG layar submission awal tidak diganti.
+Fase 8 membuat CI build di GitHub Actions. Workflow dan badge belum ada.
 
-Setelah fase 7: CI build, CI tes dan SwiftLint, Core dari GitHub, lalu arsip hanya bila diminta.
+Setelah fase 8: CI tes dan SwiftLint, Core dari GitHub, lalu arsip hanya bila diminta.

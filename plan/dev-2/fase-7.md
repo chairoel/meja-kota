@@ -42,4 +42,4 @@ CI dan publikasi Core.
 
 ## Status pengerjaan
 
-Belum dikerjakan.
+Selesai. `Wireframe/modul.png` berisi kotak dan panah hubungan modul. Aplikasi utama memakai Home, Detail, Favorite, Common, dan Core. Home, Detail, dan Favorite memakai Common dan Core. Detail tidak menunjuk ke Favorite. Common tidak memakai Core. Lima PNG layar tidak diganti.
