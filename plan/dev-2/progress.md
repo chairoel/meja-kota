@@ -1,14 +1,14 @@
 # Progress submission akhir Meja Kota
 
-Dibuat 30 November 2026. Baca berkas ini sebelum menelusuri proyek. Jangan mengulang submission awal di `plan/dev/` dan jangan mengulang fase 1–9 di `plan/dev-2/`.
+Dibuat 30 November 2026. Baca berkas ini sebelum menelusuri proyek. Jangan mengulang submission awal di `plan/dev/` dan jangan mengulang fase 1–10 di `plan/dev-2/`.
 
-Lanjut dari **fase 10** di [fase-10.md](fase-10.md). Kerjakan satu fase, lalu berhenti. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
+Lanjut dari **fase 11** di [fase-11.md](fase-11.md). Kerjakan satu fase, lalu berhenti. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
 
 Commit lokal terakhir yang memuat fase 4: `f2d2440` — `feat: pindahkan favorit dan Realm ke package Favorite lokal`, branch `main`.
 
 `plan/README.md` bagian "Status saat berkas ini dibuat" masih menyebut template hello tanggal 24 November 2026. Bagian itu usang. Keadaan yang berlaku adalah berkas ini.
 
-Branch `dev` menyimpan seluruh kerja saat ini, termasuk `plan/`, `.cursor/`, dan catatan konteks. Branch `main` hanya menyimpan berkas yang ikut unggahan. `Packages/Core` masih ada di `main` sampai fase 10, karena proyek masih merujuk salinan lokal itu. `README.md` tetap di `main` karena badge CI dibaca dari repository. Kerja berikutnya dilakukan di `dev`.
+Branch `dev` menyimpan seluruh kerja saat ini, termasuk `plan/`, `.cursor/`, dan catatan konteks. Branch `main` hanya menyimpan berkas yang ikut unggahan. Core tidak lagi ada sebagai folder lokal. Aplikasi mengambilnya dari https://github.com/chairoel/meja-kota-core tag `1.0.0`. `README.md` tetap di `main` karena badge CI dibaca dari repository. Kerja berikutnya dilakukan di `dev`.
 
 ## Yang sudah selesai
 
@@ -23,13 +23,14 @@ Branch `dev` menyimpan seluruh kerja saat ini, termasuk `plan/`, `.cursor/`, dan
 | 7 | Gambar hubungan modul ada di `Wireframe/modul.png`. Kotak dan panah mengikuti dependency package. Lima PNG layar submission awal tidak diganti. |
 | 8 | CI build lulus di GitHub Actions untuk commit `c892f7b`: https://github.com/chairoel/meja-kota/actions/runs/46395637133. Image `xcode-27`, simulator iPhone 17 iOS 27.0. |
 | 9 | Tes `MejaKotaTests` dan SwiftLint 0.65.1 lulus di CI untuk commit `84ff9b1`: https://github.com/chairoel/meja-kota/actions/runs/46402662176. Hasil tes tersimpan sebagai artifact. |
+| 10 | Core diambil dari https://github.com/chairoel/meja-kota-core tag `1.0.0`. Folder lokal `Packages/Core` dihapus. CI untuk commit `2020fb3` lulus: https://github.com/chairoel/meja-kota/actions/runs/46410683327. Di iPhone 16, daftar, detail, hati, cari `kafe`, dan tentang berjalan. |
 
-Fase 10–11 belum dikerjakan.
+Fase 11 belum dikerjakan. Arsip hanya bila diminta.
 
 ## Bentuk sekarang
 
 ```text
-Packages/Core          domain bersama dan protocol generik
+meja-kota-core 1.0.0   domain bersama dan protocol generik, dari GitHub
 Packages/Common        tabel string Inggris dan Indonesia
 Packages/Home          daftar, pencarian, remote list/search, presenter, HomeView
 Packages/Detail        detail, remote detail, presenter, DetailView
@@ -102,6 +103,7 @@ API: `https://restaurant-api.dicoding.dev`, tanpa API key.
 
 Package memakai `swift-tools-version: 6.0`, iOS 18, dan `swiftLanguageMode(.v5)`. Versi yang ter-resolve:
 
+- meja-kota-core 1.0.0, identity paket `meja-kota-core`, produk `Core`
 - Alamofire 5.12.2
 - RealmSwift 20.0.6, identity paket `realm-swift`, realm-core 20.1.5
 - Swinject 2.10.0
@@ -139,6 +141,4 @@ Tes favorit mengimpor modul `Favorite`, bukan `@testable import MejaKota`. Targe
 
 ## Fase berikutnya
 
-Fase 10 memakai package Core dari GitHub dan menghapus salinan lokal.
-
-Setelah fase 10: arsip hanya bila diminta.
+Fase 11 membuat arsip unggahan. Kerjakan hanya bila diminta.

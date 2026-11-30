@@ -89,5 +89,5 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | 7 | Selesai. Gambar kotak dan panah ada di `Wireframe/modul.png`. Lima PNG layar tidak diganti. |
 | 8 | Selesai. Build GitHub Actions lulus: https://github.com/chairoel/meja-kota/actions/runs/46395637133. |
 | 9 | Selesai. Tes dan SwiftLint lulus di CI: https://github.com/chairoel/meja-kota/actions/runs/46402662176. |
-| 10 | Belum dikerjakan. |
+| 10 | Selesai. Core diambil dari GitHub tag 1.0.0. CI lulus: https://github.com/chairoel/meja-kota/actions/runs/46410683327. |
 | 11 | Belum dikerjakan. |

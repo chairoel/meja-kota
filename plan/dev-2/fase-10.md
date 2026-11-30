@@ -41,4 +41,4 @@ Arsip zip.
 
 ## Status pengerjaan
 
-Belum dikerjakan.
+Selesai. Core diambil dari https://github.com/chairoel/meja-kota-core tag `1.0.0`, dengan aturan up to next major. Folder `Packages/Core` tidak ada di proyek. Home, Detail, Favorite, dan Common tetap lokal. Run CI untuk commit `2020fb3` lulus: https://github.com/chairoel/meja-kota/actions/runs/46410683327. Di iPhone 16, daftar, detail Melting Pot, hati favorit, cari `kafe`, dan tentang Chairul Amri berjalan.
