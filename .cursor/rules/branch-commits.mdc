@@ -1,0 +1,67 @@
+---
+description: Commit and push Meja Kota so dev keeps the study notes and main stays the upload snapshot.
+alwaysApply: true
+---
+
+# Branch commits
+
+Remote: `https://github.com/chairoel/meja-kota.git`. `dev` is the working branch. `main` is the reviewer snapshot and the GitHub Actions trigger. Do not merge either branch into the other.
+
+A worked example of this sequence is `.cursor/strategi-branch.md`. Follow this rule. Leave the example on `dev`.
+
+## Contents
+
+`dev` holds everything on `main`, plus `plan/`, `.cursor/`, and `context-menjadi-ios-developer-expert.md`.
+
+`main` holds only these repo-root paths:
+
+```text
+.github/workflows/build.yml
+.swiftlint.yml
+README.md
+MejaKota.xcodeproj/
+MejaKota/
+MejaKotaTests/
+Packages/Common/
+Packages/Home/
+Packages/Detail/
+Packages/Favorite/
+Wireframe/
+```
+
+`README.md` stays on `main` for the CI badge. The submission zip still leaves it out. `Packages/Core` is not a local folder. Core comes from `https://github.com/chairoel/meja-kota-core` at tag `1.0.0`, up to next major. That repository is not a third branch. Do not pin Core to `master` or `main`, and do not copy it back into `Packages/Core`.
+
+Never commit `.DS_Store`, `xcuserdata/`, `DerivedData/`, `build/`, `Pods/`, submission zips, tokens, or credential output.
+
+## Where to work
+
+Stay on `dev`. Checking out `main` removes `plan/` and `.cursor/` from the worktree. Return to `dev` before the next edit. Do not write phase status while `main` is checked out.
+
+## Project change
+
+When the user asks to commit app, package, test, wireframe, workflow, SwiftLint, or `README.md` changes:
+
+1. Commit those paths on `dev`. Use a conventional commit in Indonesian, one sentence on why. Do not `git add -A` when notes are also dirty.
+2. Check out `main`. Copy only the project paths from `dev`:
+
+```bash
+git checkout dev -- .github .swiftlint.yml README.md \
+  MejaKota.xcodeproj MejaKota MejaKotaTests Packages Wireframe
+```
+
+3. That checkout does not delete files removed on `dev`. Remove them on `main` too, for example `git rm -r --ignore-unmatch Packages/Core`. The staged diff must not contain `plan/`, `.cursor/`, or the context note.
+4. Commit on `main` with the same message. Check out `dev`.
+5. Push `main`, then `dev`. Wait until the Actions run for that `main` commit passes: resolve, build, `MejaKotaTests`, artifact upload, and SwiftLint.
+6. After it passes, update `plan/dev-2/fase-N.md`, `plan/dev-2/README.md`, and `plan/dev-2/progress.md`. Commit those notes on `dev` and push `dev` only.
+
+If CI fails, fix the code on `dev` and repeat from step 1. Do not disable SwiftLint rules or delete tests to go green.
+
+## Notes only
+
+A change under `plan/`, `.cursor/`, or the context note is committed and pushed on `dev` only. Do not check out or push `main`.
+
+## After both pushes
+
+`git diff --name-status main dev` may only add `plan/`, `.cursor/`, and `context-menjadi-ios-developer-expert.md`. A project path in that diff means the copy is incomplete.
+
+Do not `git checkout dev -- .` from `main`. Do not `git push origin dev:main`. Do not force-push. Do not amend a pushed commit. Do not change git config. A later Core change is a new tag in `meja-kota-core`, then an app resolve that follows the project-change steps above.
