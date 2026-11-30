@@ -1,0 +1,133 @@
+# Progress submission akhir Meja Kota
+
+Dibuat 30 November 2026. Baca berkas ini sebelum menelusuri proyek. Jangan mengulang submission awal di `plan/dev/` dan jangan mengulang fase 1–4 di `plan/dev-2/`.
+
+Lanjut dari **fase 5** di [fase-5.md](fase-5.md). Kerjakan satu fase, lalu berhenti. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
+
+Commit lokal terakhir yang memuat fase 4: `f2d2440` — `feat: pindahkan favorit dan Realm ke package Favorite lokal`, branch `main`.
+
+`plan/README.md` bagian "Status saat berkas ini dibuat" masih menyebut template hello tanggal 24 November 2026. Bagian itu usang. Keadaan yang berlaku adalah berkas ini.
+
+## Yang sudah selesai
+
+| Fase | Hasil |
+|---|---|
+| 1 | Package `Packages/Core` lokal. Model `Restaurant`, `RestaurantDetail`, protocol `UseCase`, `Repository`, `Mapper`, `Interactor`, dan `RestaurantFavoriteUseCase`. |
+| 2 | Daftar dan pencarian ada di `Packages/Home`. Satu layar. Kata `kafe` mengganti daftar, kata kosong mengembalikan daftar. |
+| 3 | Detail ada di `Packages/Detail`. Dibuka hanya dengan `id`. Detail tidak mengimpor Favorite. Hati memakai `RestaurantFavoriteUseCase` dari Core. |
+| 4 | Favorit dan Realm ada di `Packages/Favorite`. Tes `MejaKotaTests` lulus. Di iPhone 16 yang aplikasinya baru dihapus, hati Melting Pot menambah baris, menekan lagi menghapus, dan baris favorit membuka detail. |
+
+Fase 5–11 belum dikerjakan.
+
+## Bentuk sekarang
+
+```text
+Packages/Core          domain bersama dan protocol generik
+Packages/Home          daftar, pencarian, remote list/search, presenter, HomeView
+Packages/Detail        detail, remote detail, presenter, DetailView
+Packages/Favorite      Realm, locale, repository favorit, presenter, FavoriteView
+MejaKota/              composition root, tab, About, aset
+MejaKotaTests/         tes use case dan repository
+```
+
+Target aplikasi memakai folder tersinkron `MejaKota/`. Package tidak boleh diletakkan di dalam folder itu.
+
+Yang masih ada di target aplikasi:
+
+- `MejaKota/App/MejaKotaApp.swift` membuat presenter sebelum view tampil
+- `MejaKota/App/ContentView.swift` memasang tab dan closure navigasi
+- `MejaKota/Core/DI/AppContainer.swift` mendaftarkan Swinject
+- `MejaKota/Module/About/View/AboutView.swift` menampilkan Chairul Amri dan aset `profilePhoto`
+- `MejaKota/Module/Home/Presenter/ViewState.swift` dan `MejaKota/Module/Shared/StatusContent.swift` adalah sisa yang tidak lagi dipakai. Home, Detail, dan Favorite sudah punya salinan sendiri. Fase 5 yang membersihkannya.
+
+## Arah dependency
+
+- Core tidak mengimpor Alamofire, Realm, atau SwiftUI.
+- Home mengimpor Core dan Alamofire. Home tidak mengimpor Detail atau Favorite.
+- Detail mengimpor Core dan Alamofire. Detail tidak mengimpor Home atau Favorite.
+- Favorite mengimpor Core dan RealmSwift. Favorite tidak mengimpor Home atau Detail.
+- Aplikasi mengimpor Core, Home, Detail, dan Favorite.
+
+Navigasi antar modul ada di aplikasi, bukan di dalam modul fitur.
+
+- `HomeView` dan `FavoriteView` generik: `(String) -> Destination`.
+- `ContentView` yang membuat `DetailView`.
+- `FavoriteView` memanggil `presenter.load()` pada `onDisappear` tujuan navigasi, supaya daftar favorit segar setelah hati di detail berubah.
+- Yang dikirim antar layar hanya `id`.
+
+Kontrak hati ada di Core, `RestaurantFavoriteUseCase`: `isFavorite`, `addFavorite`, `removeFavorite`. `FavoriteInteractor` memenuhi protocol itu dan juga `FavoriteUseCase`. `DetailPresenter` hanya melihat protocol Core.
+
+## Injection
+
+`AppContainer.shared` dibuat sebelum view. View tidak membuat presenter. Presenter tidak membuat use case. Use case tidak membuat repository. `AppContainer` tidak dipanggil dari `body`, `onAppear`, atau fungsi muat.
+
+`DetailPresenter` di-resolve dengan argumen `id`:
+
+```swift
+container.resolve(DetailPresenter.self, argument: id)
+```
+
+`RestaurantFavoriteUseCase` di-resolve ke `FavoriteInteractor` yang sama dengan `FavoriteUseCase`.
+
+Realm didaftarkan di aplikasi, bukan di dalam package:
+
+```swift
+Realm.Configuration(
+    schemaVersion: 1,
+    objectTypes: [FavoriteRestaurantObject.self]
+)
+```
+
+`FavoriteRestaurantObject` tetap kelas public karena `objectTypes` menunjuk ke kelas di modul Favorite. Publisher locale mengirim `FavoriteRestaurantRecord`. `RestaurantRepository` di modul Favorite yang mengubah record menjadi `Restaurant`. Object Realm tidak dikirim keluar data source.
+
+## Data
+
+API: `https://restaurant-api.dicoding.dev`, tanpa API key.
+
+- Daftar: `GET /list`, gambar `images/medium/{pictureId}`
+- Cari: `GET /search?q=`, debounce 400 ms di `HomePresenter`, permintaan lama dibatalkan, kata kosong memuat daftar
+- Detail: `GET /detail/{id}`, gambar `images/large/{pictureId}`
+- Favorit: salinan lokal `id`, `name`, `city`, `rating`, `imageURL`, `addedAt`. `id` primary key. Urutan daftar `addedAt` menurun.
+
+Package memakai `swift-tools-version: 6.0`, iOS 18, dan `swiftLanguageMode(.v5)`. Versi yang ter-resolve:
+
+- Alamofire 5.12.2
+- RealmSwift 20.0.6, identity paket `realm-swift`, realm-core 20.1.5
+- Swinject 2.10.0
+
+Di `Packages/Favorite/Package.swift`, produk Realm ditulis `.product(name: "RealmSwift", package: "realm-swift")`. Jangan menulis `package: "Realm"`. Nama itu membuat resolusi gagal dan Xcode menampilkan **Missing package product 'Favorite'**. Jangan menambahkan produk `Realm` bersamaan dengan `RealmSwift`; itu bentrok static/dynamic. `import RealmSwift` cukup untuk data source.
+
+## Tes
+
+Scheme `MejaKota`, destination iPhone 16 (`77005864-4EC1-4FCD-85E6-E1F30FC9007D` pada laptop ini). iPhone 16 Pro memakai runtime yang sama bila iPhone 16 tidak ada.
+
+```bash
+xcodebuild test -project MejaKota.xcodeproj -scheme MejaKota \
+  -destination 'platform=iOS Simulator,name=iPhone 16' \
+  -only-testing:MejaKotaTests
+```
+
+Tes favorit mengimpor modul `Favorite`, bukan `@testable import MejaKota`. Target tes memakai `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor`, sedangkan package Favorite memakai bahasa Swift 5. Fake repository di tes favorit ditandai `nonisolated` supaya bisa memenuhi protocol package.
+
+## Jangan diulang
+
+- Jangan membuat ulang layar, model, atau package yang sudah ada.
+- Jangan mengimpor Favorite dari Detail, atau Home/Detail dari Favorite.
+- Jangan memindahkan About, tab, atau `AppContainer` ke package.
+- Jangan menambah CocoaPods, Carthage, atau Codemagic. CI yang direncanakan adalah GitHub Actions, pada fase 8.
+- Jangan menyalin sumber TheMealsApp atau Triangle App.
+- Jangan membuat wajah baru untuk About. Nama dan foto yang sah: Chairul Amri, aset `profilePhoto`.
+- Jangan mengubah `plan/keputusan.md` kecuali pengguna meminta.
+- Satu fase per giliran.
+
+## Perangkap yang sudah terjadi
+
+- Kelas Realm yang pindah modul tidak terbaca dari berkas database lama. Sebelum menjalankan aplikasi setelah perubahan skema atau modul Realm, hapus aplikasi Meja Kota dari simulator.
+- Xcode bisa menyimpan resolusi paket yang gagal dan tetap menolak build meskipun `Package.swift` sudah benar. Gejalanya **Missing package product 'Favorite'** dengan pesan `unknown package 'Realm'`. Di Xcode: File > Packages > Reset Package Caches, lalu Resolve Package Versions. `xcodebuild -resolvePackageDependencies` sudah bisa lulus sementara Xcode yang sedang terbuka masih memegang kegagalan lama.
+- Device Hub, bukan Simulator.app, yang menampilkan simulator pada Xcode ini.
+
+## Fase berikutnya
+
+Fase 5 membuat target aplikasi hanya merakit layar. Yang tinggal: `MejaKotaApp`, `ContentView`, `AboutView`, `AppContainer`, dan aset. Sisa `ViewState` dan `StatusContent` di `MejaKota/Module/` ikut dibersihkan bila tidak ada pemakai. About tetap menampilkan Chairul Amri dan `profilePhoto` tanpa jaringan.
+
+Setelah fase 5: teks bersama di Common, gambar hubungan modul, CI build, CI tes dan SwiftLint, Core dari GitHub, lalu arsip hanya bila diminta.
