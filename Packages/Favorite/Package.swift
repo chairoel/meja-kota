@@ -15,7 +15,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../Common"),
-        .package(path: "../Core"),
+        .package(url: "https://github.com/chairoel/meja-kota-core", from: "1.0.0"),
         .package(url: "https://github.com/realm/realm-swift", from: "20.0.6")
     ],
     targets: [
@@ -23,7 +23,7 @@ let package = Package(
             name: "Favorite",
             dependencies: [
                 "Common",
-                "Core",
+                .product(name: "Core", package: "meja-kota-core"),
                 .product(name: "RealmSwift", package: "realm-swift")
             ],
             swiftSettings: [

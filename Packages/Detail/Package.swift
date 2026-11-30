@@ -15,7 +15,7 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../Common"),
-        .package(path: "../Core"),
+        .package(url: "https://github.com/chairoel/meja-kota-core", from: "1.0.0"),
         .package(url: "https://github.com/Alamofire/Alamofire", from: "5.12.2")
     ],
     targets: [
@@ -23,7 +23,7 @@ let package = Package(
             name: "Detail",
             dependencies: [
                 "Common",
-                "Core",
+                .product(name: "Core", package: "meja-kota-core"),
                 "Alamofire"
             ],
             swiftSettings: [
