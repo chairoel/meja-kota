@@ -6,10 +6,11 @@ public final class DetailRemoteDataSource: DetailRemoteDataSourceProtocol {
     private let baseURL: String
     private let session: Session
 
-    public init(
-        baseURL: String = "https://restaurant-api.dicoding.dev",
-        session: Session = .default
-    ) {
+    public convenience init(baseURL: String = "https://restaurant-api.dicoding.dev") {
+        self.init(baseURL: baseURL, session: .default)
+    }
+
+    init(baseURL: String, session: Session) {
         self.baseURL = baseURL
         self.session = session
     }

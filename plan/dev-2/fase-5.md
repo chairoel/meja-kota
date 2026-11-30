@@ -42,4 +42,4 @@ Localization, gambar modul, CI, dan publikasi Core.
 
 ## Status pengerjaan
 
-Belum dikerjakan.
+Selesai. Target aplikasi hanya merakit layar dan About. Sisa `ViewState` dan `StatusContent` di `MejaKota/` dihapus. `AppContainer` tidak lagi menarik `Alamofire.Session`. Tes `MejaKotaTests` lulus. Di iPhone 16, daftar tampil, kata kafe mengganti daftar, Melting Pot membuka detail, hati menambah lalu menghapus, favorit kosong menampilkan kalimat kosong, dan Tentang menampilkan Chairul Amri serta foto `profilePhoto`.

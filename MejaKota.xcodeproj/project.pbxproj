@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		000000000000000000000321 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000311 /* Alamofire */; };
 		000000000000000000000322 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000312 /* RealmSwift */; };
 		000000000000000000000323 /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000313 /* Swinject */; };
 		000000000000000000000324 /* RealmSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000314 /* RealmSwift */; };
@@ -57,7 +56,6 @@
 				000000000000000000000327 /* Detail in Frameworks */,
 				000000000000000000000325 /* Home in Frameworks */,
 				13BBC3C630BD3A4A00B1B61C /* Core in Frameworks */,
-				000000000000000000000321 /* Alamofire in Frameworks */,
 				000000000000000000000322 /* RealmSwift in Frameworks */,
 				000000000000000000000323 /* Swinject in Frameworks */,
 			);
@@ -112,7 +110,6 @@
 			);
 			name = MejaKota;
 			packageProductDependencies = (
-				000000000000000000000311 /* Alamofire */,
 				000000000000000000000312 /* RealmSwift */,
 				000000000000000000000313 /* Swinject */,
 				000000000000000000000315 /* Core */,
@@ -181,7 +178,6 @@
 			mainGroup = 000000000000000000000001;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				000000000000000000000301 /* XCRemoteSwiftPackageReference "Alamofire" */,
 				000000000000000000000302 /* XCRemoteSwiftPackageReference "realm-swift" */,
 				000000000000000000000303 /* XCRemoteSwiftPackageReference "Swinject" */,
 				000000000000000000000304 /* XCLocalSwiftPackageReference "Packages/Core" */,
@@ -560,14 +556,6 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		000000000000000000000301 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Alamofire/Alamofire";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 5.12.2;
-			};
-		};
 		000000000000000000000302 /* XCRemoteSwiftPackageReference "realm-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/realm/realm-swift";
@@ -587,11 +575,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		000000000000000000000311 /* Alamofire */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 000000000000000000000301 /* XCRemoteSwiftPackageReference "Alamofire" */;
-			productName = Alamofire;
-		};
 		000000000000000000000312 /* RealmSwift */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 000000000000000000000302 /* XCRemoteSwiftPackageReference "realm-swift" */;

@@ -1,8 +1,8 @@
 # Progress submission akhir Meja Kota
 
-Dibuat 30 November 2026. Baca berkas ini sebelum menelusuri proyek. Jangan mengulang submission awal di `plan/dev/` dan jangan mengulang fase 1–4 di `plan/dev-2/`.
+Dibuat 30 November 2026. Baca berkas ini sebelum menelusuri proyek. Jangan mengulang submission awal di `plan/dev/` dan jangan mengulang fase 1–5 di `plan/dev-2/`.
 
-Lanjut dari **fase 5** di [fase-5.md](fase-5.md). Kerjakan satu fase, lalu berhenti. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
+Lanjut dari **fase 6** di [fase-6.md](fase-6.md). Kerjakan satu fase, lalu berhenti. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
 
 Commit lokal terakhir yang memuat fase 4: `f2d2440` — `feat: pindahkan favorit dan Realm ke package Favorite lokal`, branch `main`.
 
@@ -16,8 +16,9 @@ Commit lokal terakhir yang memuat fase 4: `f2d2440` — `feat: pindahkan favorit
 | 2 | Daftar dan pencarian ada di `Packages/Home`. Satu layar. Kata `kafe` mengganti daftar, kata kosong mengembalikan daftar. |
 | 3 | Detail ada di `Packages/Detail`. Dibuka hanya dengan `id`. Detail tidak mengimpor Favorite. Hati memakai `RestaurantFavoriteUseCase` dari Core. |
 | 4 | Favorit dan Realm ada di `Packages/Favorite`. Tes `MejaKotaTests` lulus. Di iPhone 16 yang aplikasinya baru dihapus, hati Melting Pot menambah baris, menekan lagi menghapus, dan baris favorit membuka detail. |
+| 5 | Aplikasi utama hanya merakit. Yang tinggal: `MejaKotaApp`, `ContentView`, `AboutView`, `AppContainer`, dan aset. Sisa `ViewState` serta `StatusContent` di target aplikasi dihapus. Alamofire tidak lagi menjadi produk langsung target aplikasi. |
 
-Fase 5–11 belum dikerjakan.
+Fase 6–11 belum dikerjakan.
 
 ## Bentuk sekarang
 
@@ -32,13 +33,15 @@ MejaKotaTests/         tes use case dan repository
 
 Target aplikasi memakai folder tersinkron `MejaKota/`. Package tidak boleh diletakkan di dalam folder itu.
 
-Yang masih ada di target aplikasi:
+Yang ada di target aplikasi:
 
 - `MejaKota/App/MejaKotaApp.swift` membuat presenter sebelum view tampil
 - `MejaKota/App/ContentView.swift` memasang tab dan closure navigasi
 - `MejaKota/Core/DI/AppContainer.swift` mendaftarkan Swinject
 - `MejaKota/Module/About/View/AboutView.swift` menampilkan Chairul Amri dan aset `profilePhoto`
-- `MejaKota/Module/Home/Presenter/ViewState.swift` dan `MejaKota/Module/Shared/StatusContent.swift` adalah sisa yang tidak lagi dipakai. Home, Detail, dan Favorite sudah punya salinan sendiri. Fase 5 yang membersihkannya.
+- aset `profilePhoto` dan ikon aplikasi
+
+`HomeRemoteDataSource` dan `DetailRemoteDataSource` memegang `Session` di dalam modulnya. Inisialisasi publik hanya menerima `baseURL`, jadi `AppContainer` tidak mengimpor Alamofire. Target aplikasi menautkan RealmSwift karena `AppContainer` mendaftarkan `Realm.Configuration`. Alamofire tetap dependency Home dan Detail.
 
 ## Arah dependency
 
@@ -128,6 +131,6 @@ Tes favorit mengimpor modul `Favorite`, bukan `@testable import MejaKota`. Targe
 
 ## Fase berikutnya
 
-Fase 5 membuat target aplikasi hanya merakit layar. Yang tinggal: `MejaKotaApp`, `ContentView`, `AboutView`, `AppContainer`, dan aset. Sisa `ViewState` dan `StatusContent` di `MejaKota/Module/` ikut dibersihkan bila tidak ada pemakai. About tetap menampilkan Chairul Amri dan `profilePhoto` tanpa jaringan.
+Fase 6 membuat teks bersama lewat modul Common. About tetap di aplikasi utama.
 
-Setelah fase 5: teks bersama di Common, gambar hubungan modul, CI build, CI tes dan SwiftLint, Core dari GitHub, lalu arsip hanya bila diminta.
+Setelah fase 6: gambar hubungan modul, CI build, CI tes dan SwiftLint, Core dari GitHub, lalu arsip hanya bila diminta.

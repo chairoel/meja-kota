@@ -84,7 +84,7 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | 2 | Selesai. Daftar dan pencarian pindah ke modul Home. Kata kafe mengganti daftar, kata kosong mengembalikan daftar, tes lulus. |
 | 3 | Selesai. Detail pindah ke modul Detail. Melting Pot terbuka dari id, hati menambah dan menghapus favorit, tes lulus. |
 | 4 | Selesai. Favorit dan Realm pindah ke modul Favorite. Tes lulus, dan alur hati Melting Pot di iPhone 16 berjalan. |
-| 5 | Belum dikerjakan. |
+| 5 | Selesai. Aplikasi utama hanya merakit layar dan About. Daftar, cari, detail, hati, favorit kosong, dan tentang berjalan di iPhone 16. Tes lulus. |
 | 6 | Belum dikerjakan. |
 | 7 | Belum dikerjakan. |
 | 8 | Belum dikerjakan. |
