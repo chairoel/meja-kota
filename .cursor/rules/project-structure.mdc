@@ -5,40 +5,80 @@ alwaysApply: true
 
 # Project structure
 
-The workspace root is the Xcode project root. App source lives only in `MejaKota/`, beside `MejaKota.xcodeproj`. That folder is synchronized into the app target. `plan/` and `.cursor/` stay out of the app target.
+The workspace root is the Xcode project root. App source lives only in `MejaKota/`, beside `MejaKota.xcodeproj`. That folder is synchronized into the app target. Local packages live in `Packages/`, beside the project. Do not put a package inside `MejaKota/`. `plan/` and `.cursor/` stay out of the app target.
+
+Core is not a local folder. The app takes it from `https://github.com/chairoel/meja-kota-core` at tag `1.0.0`. Do not copy that package back into `Packages/Core`.
+
+Feature packages keep one target. `Domain`, `Data`, and `Presentation` are folders inside that target. They do not create a compiler boundary. Common has no layer folders. Shared domain models stay in Core. A feature package does not get an empty `Domain/Model` folder.
 
 ```text
 MejaKota/
   App/MejaKotaApp.swift
   App/ContentView.swift
-  Core/DI/AppContainer.swift
-  Core/Domain/Model/Restaurant.swift
-  Core/Domain/Model/RestaurantDetail.swift
-  Core/Domain/Repository/RestaurantRepositoryProtocol.swift
-  Core/Domain/UseCase/HomeInteractor.swift
-  Core/Domain/UseCase/SearchInteractor.swift
-  Core/Domain/UseCase/DetailInteractor.swift
-  Core/Domain/UseCase/FavoriteInteractor.swift
-  Core/Data/Remote/RemoteDataSource.swift
-  Core/Data/Remote/Response/RestaurantResponse.swift
-  Core/Data/Remote/Response/RestaurantDetailResponse.swift
-  Core/Data/Locale/LocaleDataSource.swift
-  Core/Data/Locale/Entity/FavoriteRestaurantObject.swift
-  Core/Data/Repository/RestaurantRepository.swift
-  Core/Utils/Mapper/RestaurantMapper.swift
-  Module/Home/Presenter/HomePresenter.swift
-  Module/Home/View/HomeView.swift
-  Module/Home/View/RestaurantRow.swift
-  Module/Detail/Presenter/DetailPresenter.swift
-  Module/Detail/View/DetailView.swift
-  Module/Favorite/Presenter/FavoritePresenter.swift
-  Module/Favorite/View/FavoriteView.swift
+  App/DI/AppContainer.swift
   Module/About/View/AboutView.swift
   Assets.xcassets/
+Packages/Common/Sources/Common/
+  CommonText.swift
+  en.lproj/Localizable.strings
+  id.lproj/Localizable.strings
+Packages/Home/Sources/Home/
+  Domain/Repository/HomeRepositoryProtocol.swift
+  Domain/UseCase/HomeUseCase.swift
+  Domain/UseCase/HomeInteractor.swift
+  Domain/UseCase/SearchUseCase.swift
+  Domain/UseCase/SearchInteractor.swift
+  Data/Remote/HomeRemoteDataSource.swift
+  Data/Remote/HomeRemoteDataSourceProtocol.swift
+  Data/Remote/HomeRemoteDataError.swift
+  Data/Remote/Response/
+  Data/Entity/RestaurantListItem.swift
+  Data/Mapper/RestaurantListMapper.swift
+  Data/Repository/HomeRepository.swift
+  Presentation/Presenter/HomePresenter.swift
+  Presentation/State/ViewState.swift
+  Presentation/State/StatusContent.swift
+  Presentation/View/HomeView.swift
+  Presentation/View/RestaurantRow.swift
+Packages/Detail/Sources/Detail/
+  Domain/Repository/DetailRepositoryProtocol.swift
+  Domain/UseCase/DetailUseCase.swift
+  Domain/UseCase/DetailInteractor.swift
+  Data/Remote/DetailRemoteDataSource.swift
+  Data/Remote/DetailRemoteDataSourceProtocol.swift
+  Data/Remote/DetailRemoteDataError.swift
+  Data/Remote/Response/
+  Data/Entity/RestaurantDetailItem.swift
+  Data/Entity/RestaurantDetailReview.swift
+  Data/Mapper/RestaurantDetailMapper.swift
+  Data/Repository/DetailRepository.swift
+  Presentation/Presenter/DetailPresenter.swift
+  Presentation/State/ViewState.swift
+  Presentation/State/StatusContent.swift
+  Presentation/View/DetailView.swift
+Packages/Favorite/Sources/Favorite/
+  Domain/Repository/RestaurantRepositoryProtocol.swift
+  Domain/UseCase/FavoriteUseCase.swift
+  Domain/UseCase/FavoriteInteractor.swift
+  Data/Locale/LocaleDataSource.swift
+  Data/Locale/LocaleDataSourceProtocol.swift
+  Data/Locale/FavoriteRestaurantRecord.swift
+  Data/Locale/Entity/FavoriteRestaurantObject.swift
+  Data/Repository/RestaurantRepository.swift
+  Presentation/Presenter/FavoritePresenter.swift
+  Presentation/State/ViewState.swift
+  Presentation/State/StatusContent.swift
+  Presentation/View/FavoriteView.swift
+  Presentation/View/RestaurantRow.swift
 ```
 
 - One primary type per file. The file name matches the type name.
 - `MejaKotaApp` is the only `@main` type.
+- A repository protocol that returns a domain model lives in `Domain/Repository`. A data-source protocol lives in `Data`.
+- JSON responses live in `Data/Remote/Response`. Mapper entities live in `Data/Entity`. Realm objects live in `Data/Locale/Entity`.
+- Favorite has no remote data source and no mapper file.
+- Common string tables stay directly under `Sources/Common`. Do not move them into a layer folder.
+- About, tabs, and `AppContainer` stay in the app target. Do not add `MejaKota/Core/` or `MejaKota/Module/Home`.
 - Files appear in the phase that creates them. Do not add a later phase's screen early.
 - Wireframes live in `Wireframe/`, beside `MejaKota.xcodeproj`.
 - Tests live in `MejaKotaTests/`, beside `MejaKota.xcodeproj`.

@@ -1,6 +1,6 @@
 # Rencana direktori Clean Architecture
 
-Status: Home, Detail, Favorite, dan pemindahan `AppContainer` selesai. Langkah 5 dan 6 belum dikerjakan. Berkas ini belum masuk tabel fase di [README.md](README.md). Kerjakan sebelum [fase-11.md](fase-11.md). Satu langkah per giliran, lalu berhenti.
+Status: Langkah 5 selesai. `progress.md` belum diperbarui. Berkas ini belum masuk tabel fase di [README.md](README.md). Kerjakan sebelum [fase-11.md](fase-11.md). Satu langkah per giliran, lalu berhenti.
 
 ## Tujuan
 
@@ -222,4 +222,6 @@ Favorite selesai. Tiga belas berkas pindah ke `Domain`, `Data`, dan `Presentatio
 
 `AppContainer` selesai dipindah ke `MejaKota/App/DI/AppContainer.swift`. Folder `MejaKota/Core/` sudah tidak ada. Isi berkas dan `project.pbxproj` tidak berubah. `MejaKotaTests` lulus di simulator iPhone 16 (iOS 18.3.1). Aplikasi terbuka dan daftar Beranda termuat, termasuk Melting Pot dan Kafe Kita.
 
-Langkah 5 dan 6 belum dikerjakan: memperbarui `.cursor/rules/project-structure.mdc` dan mencatat hasil di `progress.md`.
+Langkah 5 selesai. `.cursor/rules/project-structure.mdc` memakai pohon `Packages/Home`, `Packages/Detail`, `Packages/Favorite`, `Packages/Common`, dan `MejaKota/App/DI`. Jalur monolith `MejaKota/Core/Domain` dan `MejaKota/Module/Home` tidak dikembalikan.
+
+Langkah 6 belum dikerjakan: mencatat hasil di `progress.md`.
