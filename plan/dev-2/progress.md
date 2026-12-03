@@ -27,25 +27,43 @@ Branch `dev` menyimpan seluruh kerja saat ini, termasuk `plan/`, `.cursor/`, dan
 
 Fase 11 belum dikerjakan. Arsip hanya bila diminta.
 
+Pengelompokan direktori di [rencana-direktori-clean-architecture.md](rencana-direktori-clean-architecture.md) selesai untuk package lokal dan aplikasi. `MejaKotaTests` lulus di iPhone 16 iOS 18.3.1 setelah Home, Detail, Favorite, dan pemindahan `AppContainer`. Pengelompokan sumber Core di repository GitHub, tag `1.0.1`, belum dikerjakan dan hanya bila diminta.
+
+Commit proyek itu sudah ada di origin. Di `dev`: `3743f3e`, `5eb4321`, `6cba36d`, dan `6147df1`. Di `main`: `3693a5f`, `6b43afa`, `cf26903`, `010eca5`, dan `0c45df2`. Isi jalur proyek di kedua branch sama. `plan/` dan `.cursor/` hanya di `dev`.
+
 ## Bentuk sekarang
 
 ```text
-meja-kota-core 1.0.0   domain bersama dan protocol generik, dari GitHub
-Packages/Common        tabel string Inggris dan Indonesia
-Packages/Home          daftar, pencarian, remote list/search, presenter, HomeView
-Packages/Detail        detail, remote detail, presenter, DetailView
-Packages/Favorite      Realm, locale, repository favorit, presenter, FavoriteView
-MejaKota/              composition root, tab, About, aset, bahasa Indonesia
-MejaKotaTests/         tes use case, repository, dan bundle Common
+meja-kota-core 1.0.0          domain bersama dan protocol generik, dari GitHub
+                              sumber di repository itu masih satu folder
+Packages/Common/Sources/Common
+  CommonText.swift, en.lproj, id.lproj
+Packages/Home/Sources/Home
+  Domain/Repository, Domain/UseCase
+  Data/Remote, Data/Remote/Response, Data/Entity, Data/Mapper, Data/Repository
+  Presentation/Presenter, Presentation/State, Presentation/View
+Packages/Detail/Sources/Detail
+  Domain/Repository, Domain/UseCase
+  Data/Remote, Data/Remote/Response, Data/Entity, Data/Mapper, Data/Repository
+  Presentation/Presenter, Presentation/State, Presentation/View
+Packages/Favorite/Sources/Favorite
+  Domain/Repository, Domain/UseCase
+  Data/Locale, Data/Locale/Entity, Data/Repository
+  Presentation/Presenter, Presentation/State, Presentation/View
+MejaKota/App                 MejaKotaApp, ContentView, DI/AppContainer
+MejaKota/Module/About/View   AboutView
+MejaKotaTests                tes use case, repository, dan bundle Common
 ```
 
-Target aplikasi memakai folder tersinkron `MejaKota/`. Package tidak boleh diletakkan di dalam folder itu.
+Folder `Domain`, `Data`, dan `Presentation` ada di dalam satu target package. Folder itu tidak membuat batas kompilasi. Common tidak punya folder lapisan. Favorite tidak punya remote data source dan tidak punya berkas mapper. Model `Restaurant` dan `RestaurantDetail` tetap di Core.
+
+Target aplikasi memakai folder tersinkron `MejaKota/`. Package tidak boleh diletakkan di dalam folder itu. Jangan membuat kembali `MejaKota/Core/` atau `MejaKota/Module/Home`.
 
 Yang ada di target aplikasi:
 
 - `MejaKota/App/MejaKotaApp.swift` membuat presenter sebelum view tampil
 - `MejaKota/App/ContentView.swift` memasang tab dan closure navigasi
-- `MejaKota/Core/DI/AppContainer.swift` mendaftarkan Swinject
+- `MejaKota/App/DI/AppContainer.swift` mendaftarkan Swinject
 - `MejaKota/Module/About/View/AboutView.swift` menampilkan Chairul Amri dan aset `profilePhoto`
 - aset `profilePhoto` dan ikon aplikasi
 
@@ -127,6 +145,8 @@ Tes favorit mengimpor modul `Favorite`, bukan `@testable import MejaKota`. Targe
 - Jangan membuat ulang layar, model, atau package yang sudah ada.
 - Jangan mengimpor Favorite dari Detail, atau Home/Detail dari Favorite.
 - Jangan memindahkan About, tab, atau `AppContainer` ke package.
+- Jangan mengembalikan berkas fitur ke akar `Sources/<Modul>/`. Protocol repository yang mengembalikan model domain tinggal di `Domain/Repository`. Response tinggal di `Data/Remote/Response`. Entity mapper tinggal di `Data/Entity`.
+- Jangan membuat `MejaKota/Core/` atau `MejaKota/Module/Home`.
 - Jangan menambah CocoaPods, Carthage, atau Codemagic. CI yang direncanakan adalah GitHub Actions, pada fase 8.
 - Jangan menyalin sumber TheMealsApp atau Triangle App.
 - Jangan membuat wajah baru untuk About. Nama dan foto yang sah: Chairul Amri, aset `profilePhoto`.
@@ -138,6 +158,8 @@ Tes favorit mengimpor modul `Favorite`, bukan `@testable import MejaKota`. Targe
 - Kelas Realm yang pindah modul tidak terbaca dari berkas database lama. Sebelum menjalankan aplikasi setelah perubahan skema atau modul Realm, hapus aplikasi Meja Kota dari simulator.
 - Xcode bisa menyimpan resolusi paket yang gagal dan tetap menolak build meskipun `Package.swift` sudah benar. Gejalanya **Missing package product 'Favorite'** dengan pesan `unknown package 'Realm'`. Di Xcode: File > Packages > Reset Package Caches, lalu Resolve Package Versions. `xcodebuild -resolvePackageDependencies` sudah bisa lulus sementara Xcode yang sedang terbuka masih memegang kegagalan lama.
 - Device Hub, bukan Simulator.app, yang menampilkan simulator pada Xcode ini.
+- `git checkout dev -- Packages` tidak menghapus berkas yang sudah pindah folder. Di `main`, hapus jalur lama dengan `git rm` sebelum commit. Salinan Home sempat ganda dan dibersihkan di `6b43afa`.
+- Destination `name=iPhone 16` memilih OS terbaru. Di mesin ini iPhone 16 hanya ada di iOS 18.3.1, jadi pakai id `77005864-4EC1-4FCD-85E6-E1F30FC9007D`.
 
 ## Fase berikutnya
 

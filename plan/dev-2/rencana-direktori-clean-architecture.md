@@ -1,6 +1,6 @@
 # Rencana direktori Clean Architecture
 
-Status: Langkah 5 selesai. `progress.md` belum diperbarui. Berkas ini belum masuk tabel fase di [README.md](README.md). Kerjakan sebelum [fase-11.md](fase-11.md). Satu langkah per giliran, lalu berhenti.
+Status: Langkah 1–6 selesai. Pengelompokan sumber Core di repository GitHub belum dikerjakan dan hanya bila diminta. Berkas ini belum masuk tabel fase di [README.md](README.md). Arsip tetap [fase-11.md](fase-11.md), hanya bila diminta.
 
 ## Tujuan
 
@@ -224,4 +224,4 @@ Favorite selesai. Tiga belas berkas pindah ke `Domain`, `Data`, dan `Presentatio
 
 Langkah 5 selesai. `.cursor/rules/project-structure.mdc` memakai pohon `Packages/Home`, `Packages/Detail`, `Packages/Favorite`, `Packages/Common`, dan `MejaKota/App/DI`. Jalur monolith `MejaKota/Core/Domain` dan `MejaKota/Module/Home` tidak dikembalikan.
 
-Langkah 6 belum dikerjakan: mencatat hasil di `progress.md`.
+Langkah 6 selesai. [progress.md](progress.md) mencatat pohon folder dan jalur `MejaKota/App/DI/AppContainer.swift`. Arsip tidak dibuat.
