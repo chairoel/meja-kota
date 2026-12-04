@@ -286,7 +286,7 @@ latestQuery = trimmed
 
 ### Status
 
-Belum dikerjakan.
+Selesai. `fetch` memotong spasi dan baris baru sebelum memilih daftar atau cari. Kolom cari tidak diubah. `SearchInteractor` tetap memotong lagi. `HomePresenterTests` memeriksa query spasi memuat daftar dan mengulang lewat `load()`, serta `  kafe  ` mencari `kafe`. Kedua tes itu lulus di iPhone 16, bersama `MejaKotaTests` sebelumnya. Daftar awal tampil di simulator.
 
 ## 7. Satu `RestaurantRow` di Common
 
