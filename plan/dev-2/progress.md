@@ -2,7 +2,7 @@
 
 Dibuat 30 November 2026. Baca berkas ini sebelum menelusuri proyek. Jangan mengulang submission awal di `plan/dev/` dan jangan mengulang fase 1–10 di `plan/dev-2/`.
 
-Lanjut dari **fase 11** di [fase-11.md](fase-11.md). Kerjakan satu fase, lalu berhenti. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
+Fase 1–11 sudah selesai. Jangan mengulang arsip kecuali pengguna meminta zip baru. Keputusan produk tetap di [keputusan.md](../keputusan.md). Syarat capstone di [submission-akhir.md](../submission-akhir.md). Urutan fase di [README.md](README.md).
 
 Commit lokal terakhir yang memuat fase 4: `f2d2440` — `feat: pindahkan favorit dan Realm ke package Favorite lokal`, branch `main`.
 
@@ -25,7 +25,7 @@ Branch `dev` menyimpan seluruh kerja saat ini, termasuk `plan/`, `.cursor/`, dan
 | 9 | Tes `MejaKotaTests` dan SwiftLint 0.65.1 lulus di CI untuk commit `84ff9b1`: https://github.com/chairoel/meja-kota/actions/runs/46402662176. Hasil tes tersimpan sebagai artifact. |
 | 10 | Core diambil dari https://github.com/chairoel/meja-kota-core tag `1.0.0`. Folder lokal `Packages/Core` dihapus. CI untuk commit `2020fb3` lulus: https://github.com/chairoel/meja-kota/actions/runs/46410683327. Di iPhone 16, daftar, detail, hati, cari `kafe`, dan tentang berjalan. |
 
-Fase 11 belum dikerjakan. Arsip hanya bila diminta.
+Fase 11 selesai. Zip ada di folder induk workspace: `MejaKota-Submission-Akhir.zip`. Isinya satu folder `MejaKota/` dengan proyek, empat package lokal, tes, wireframe, SwiftLint, dan workflow CI. Salinan itu berhasil di-build untuk iPhone 16 iOS 18.3.1. `plan/` dan `.cursor/` tidak ikut.
 
 Pengelompokan direktori di [rencana-direktori-clean-architecture.md](rencana-direktori-clean-architecture.md) selesai untuk package lokal dan aplikasi. `MejaKotaTests` lulus di iPhone 16 iOS 18.3.1 setelah Home, Detail, Favorite, dan pemindahan `AppContainer`. Pengelompokan sumber Core di repository GitHub, tag `1.0.1`, belum dikerjakan dan hanya bila diminta.
 
@@ -163,4 +163,4 @@ Tes favorit mengimpor modul `Favorite`, bukan `@testable import MejaKota`. Targe
 
 ## Fase berikutnya
 
-Fase 11 membuat arsip unggahan. Kerjakan hanya bila diminta.
+Tidak ada fase berikutnya. Pengelompokan sumber Core di repository GitHub, tag `1.0.1`, tetap hanya bila diminta. Zip baru hanya bila diminta.

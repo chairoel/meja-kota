@@ -90,4 +90,4 @@ Fase berikutnya tidak dikerjakan pada giliran yang sama.
 | 8 | Selesai. Build GitHub Actions lulus: https://github.com/chairoel/meja-kota/actions/runs/46395637133. |
 | 9 | Selesai. Tes dan SwiftLint lulus di CI: https://github.com/chairoel/meja-kota/actions/runs/46402662176. |
 | 10 | Selesai. Core diambil dari GitHub tag 1.0.0. CI lulus: https://github.com/chairoel/meja-kota/actions/runs/46410683327. |
-| 11 | Belum dikerjakan. |
+| 11 | Selesai. `MejaKota-Submission-Akhir.zip` di folder induk terbuka menjadi satu folder proyek. Salinan itu berhasil di-build untuk iPhone 16. |

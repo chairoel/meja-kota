@@ -51,4 +51,12 @@ Zip terbuka menjadi satu folder yang berisi proyek Xcode, package lokal, tes, wi
 
 ## Status pengerjaan
 
-Belum dikerjakan.
+Selesai. `MejaKota-Submission-Akhir.zip` di folder induk terbuka menjadi satu folder `MejaKota/` berisi proyek, package Home, Detail, Favorite, dan Common, tes, enam PNG wireframe, `.swiftlint.yml`, dan `.github/workflows/build.yml`. `unzip -l` tidak memuat `plan/`, `.cursor/`, `.git/`, `.DS_Store`, `xcuserdata/`, `Packages/Core/`, atau zip lain. Salinan di dalam zip berhasil di-build untuk simulator iPhone 16 (iOS 18.3.1).
+
+Teks kolom Catatan:
+
+Meja Kota adalah katalog restoran. Daftar memakai GET /list. Pencarian memakai GET /search?q= pada tab Beranda: kata yang diketik masuk ke PassthroughSubject, menunggu 400 milidetik, lalu permintaan sebelumnya dibatalkan. Hasil kosong menampilkan kalimat kosong, bukan error. Tujuannya agar katalog bisa menemukan restoran tertentu, bukan hanya menampilkan satu halaman default. Detail memakai GET /detail/{id}. Favorit disimpan di Realm. About menampilkan Chairul Amri dan foto asli.
+
+CI yang lulus untuk commit terakhir di main: https://github.com/chairoel/meja-kota/actions/runs/46551964802. Modul Core diambil dari https://github.com/chairoel/meja-kota-core tag 1.0.0.
+
+Saran yang dikerjakan: tampilan, fitur pencarian, generic protocol, localization di modul Common, XCTest, CI dengan tes, code coverage, dan SwiftLint, serta gambar hubungan modul di Wireframe/modul.png. Lima PNG layar tidak berubah karena tidak ada fitur layar baru.
