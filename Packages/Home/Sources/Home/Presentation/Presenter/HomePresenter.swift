@@ -2,6 +2,7 @@ import Combine
 import Common
 import Core
 import Dispatch
+import Foundation
 
 public final class HomePresenter: ObservableObject {
     @Published private(set) var state: ViewState<[Restaurant]> = .loading
@@ -47,10 +48,11 @@ public final class HomePresenter: ObservableObject {
     }
 
     private func fetch(query: String) {
+        let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         requestCancellables.removeAll()
-        latestQuery = query
+        latestQuery = trimmed
         state = .loading
-        restaurants(for: query)
+        restaurants(for: trimmed)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] completion in
                 guard let self, case .failure = completion else {
@@ -61,7 +63,7 @@ public final class HomePresenter: ObservableObject {
                 guard let self else {
                     return
                 }
-                self.showsNoSearchMatch = !query.isEmpty && restaurants.isEmpty
+                self.showsNoSearchMatch = !trimmed.isEmpty && restaurants.isEmpty
                 self.state = .loaded(restaurants)
             }
             .store(in: &requestCancellables)
