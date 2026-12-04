@@ -13,6 +13,11 @@ Urutan baca:
 7. [submission-akhir.md](submission-akhir.md) — ketentuan capstone setelah submission awal
 8. [dev-2/](dev-2/README.md) — langkah kerja submission akhir, fase 1–11
 
+Revisi reviewer dikerjakan satu butir setelah diminta, dari berkas ini:
+
+- [revisi-reviewer.md](revisi-reviewer.md) — sembilan komentar pada submission awal. Semua selesai.
+- [revisi-reviewer-2.md](revisi-reviewer-2.md) — delapan komentar pada submission modular. Belum dikerjakan.
+
 ## Lokasi
 
 Workspace Cursor dan root proyek Xcode adalah folder yang sama.
