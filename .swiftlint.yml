@@ -1,6 +1,7 @@
 included:
   - MejaKota
   - MejaKotaTests
+  - Packages
 
 analyzer_rules:
   - unused_import
